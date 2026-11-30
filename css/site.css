@@ -15,6 +15,7 @@ img { max-width: 100%; display: block; }
 .h-lg { margin: 0; font-size: clamp(34.8px, 4.2vw, 62.6px); }
 .h-md { margin: 0; font-size: clamp(27.8px, 2.8vw, 41.8px); }
 .h-sm { margin: 0; font-size: 26.1px; }
+.h-sub { margin: 0; font-size: 30px; }
 .lead { margin: 0; font-size: clamp(20px, 1.9vw, 26px); line-height: 1.55; color: var(--ink); }
 .sub { margin: 0; font-size: clamp(20px, 1.8vw, 24px); line-height: 1.55; color: var(--ink); }
 
@@ -146,6 +147,17 @@ div.card:hover .img { transform: none; }
 .form-status { grid-column: 1 / -1; margin: 0; text-align: center; font-size: 13px; color: var(--muted); }
 .form-status:empty { display: none; }
 
+/* ---------- Story rows: 50/50 photo + text, small photo across the seam (At Duna, About Belize) ---------- */
+.xp { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); height: 80vh; min-height: 560px; max-height: 960px; }
+.xp-wide { height: 100%; }
+.xp-txt { display: flex; flex-direction: column; justify-content: center; gap: 20px; padding: 64px clamp(24px, 6vw, 96px) 64px clamp(140px, 15vw, 240px); }
+.xp-txt .body { max-width: 420px; }
+.xp-txt h3 { margin: 0; }
+.xp.rev .xp-wide { order: 2; }
+.xp.rev .xp-txt { padding: 64px clamp(140px, 15vw, 240px) 64px clamp(24px, 6vw, 96px); text-align: right; align-items: flex-end; }
+.xp-small { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: clamp(180px, 17vw, 280px); aspect-ratio: 3 / 4; z-index: 2; }
+
+
 /* ---------- Header ---------- */
 .site-nav nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 24px var(--gutter); gap: 24px; }
 .nav-logo { justify-self: start; display: flex; align-items: center; min-height: 44px; }
@@ -160,8 +172,11 @@ div.card:hover .img { transform: none; }
 .nav-inquire:hover, .nav-inquire:focus-visible { background: var(--sand); color: var(--ink); }
 .m-burger { display: none; }
 .m-burger span { display: block; height: 1px; width: 24px; background: var(--sand); }
-.m-menu .ovh { margin: 24px 0 4px; }
 .m-menu .m-logo { height: 44px; width: auto; }
+.m-menu[hidden], .m-kids[hidden] { display: none; }
+.m-menu > :nth-child(1) { --i: 0; } .m-menu > :nth-child(2) { --i: 1; } .m-menu > :nth-child(3) { --i: 2; } .m-menu > :nth-child(4) { --i: 3; } .m-menu > :nth-child(5) { --i: 4; } .m-menu > :nth-child(6) { --i: 5; }
+.m-kids > a:nth-child(2) { --i: 1; } .m-kids > a:nth-child(3) { --i: 2; } .m-kids > a:nth-child(4) { --i: 3; }
+.m-acc:focus-visible, .m-l:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
 body.menu-open { overflow: hidden; }
 
 /* Dark header (pages with no hero photo) */
@@ -216,6 +231,12 @@ body.menu-open { overflow: hidden; }
   .vip-img { min-height: 420px; }
   .vip-txt { padding: 48px 28px; }
   .g-foot { padding-left: 0; }
+  .xp { grid-template-columns: minmax(0, 1fr); height: auto; max-height: none; min-height: 0; }
+  .xp-wide { height: 60vh; height: 60svh; }
+  .xp.rev .xp-wide { order: 0; }
+  .xp-txt, .xp.rev .xp-txt { padding: 40px 20px; text-align: left; align-items: flex-start; }
+  .xp-small { position: relative; left: auto; top: auto; transform: none; margin: -80px 24px 0 auto; }
+
   .f-bottom { flex-direction: column; align-items: flex-start; }
 }
 

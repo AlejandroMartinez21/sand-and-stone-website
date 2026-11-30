@@ -26,7 +26,7 @@
 /* Pathways (pinned image + scrolling steps) */
 .step { min-height: min(85vh, 760px); display: flex; flex-direction: column; justify-content: center; gap: 24px; padding: 64px var(--gutter-wide); border-bottom: 1px solid var(--line); }
 .step:last-child { border-bottom: 0; }
-.step h3 { margin: 0; font-size: clamp(55.7px, 6.1vw, 97.4px); line-height: .95 !important; }
+.step h3 { margin: 0; font-size: clamp(64px, 6.1vw, 112px); line-height: .95; }
 .step .sub { color: var(--body); line-height: normal; }
 .step .body { max-width: 440px; }
 

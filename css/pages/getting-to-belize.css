@@ -1,18 +1,91 @@
-/* Getting to Belize */
+/* Getting Here */
 
+/* Hero journey line */
+.jl { display: flex; align-items: center; gap: 16px; font-size: 11px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; }
+.jl-hero { position: absolute; z-index: 1; left: var(--gutter); right: var(--gutter); bottom: clamp(28px, 4vw, 56px); color: var(--sand); }
+.jl-stop { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.jl-stop i { width: 7px; height: 7px; border-radius: 50%; border: 1px solid currentColor; display: block; }
+.jl-stop:last-child i { background: currentColor; }
+.jl-seg { flex: 1; height: 1px; background: currentColor; opacity: .55; }
+
+/* Intro */
+.gh-intro { grid-template-columns: 4fr 8fr; gap: clamp(32px, 6vw, 112px); align-items: start; }
+.gh-lead { margin: 0; font-size: clamp(24px, 2.6vw, 38px); line-height: 1.35; font-weight: 300; color: var(--ink); letter-spacing: -0.01em; }
+.gh-lead b { font-weight: 700; }
+
+/* Arriving panel */
+.gh-panel { grid-template-columns: 5fr 6fr; gap: clamp(40px, 6vw, 112px); align-items: center; background: var(--sand); padding: clamp(40px, 6vw, 96px); }
 .flight-map { width: 100%; aspect-ratio: 3 / 4; }
-.tall-ph { height: min(70vh, 720px); min-height: 420px; display: flex; align-items: center; justify-content: center; color: #4F4A43; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; text-align: center; padding: 16px; }
-.road { grid-template-columns: 5fr 7fr; align-items: stretch; }
-.road-img { flex: 1; min-height: 420px; }
-.route { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-bottom: 1px solid var(--line); }
-.rt { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px; align-items: start; padding: 32px 0; border-top: 1px solid var(--line); }
-.rt-h { display: flex; flex-direction: column; gap: 10px; }
-.rt-h h4 { margin: 0; font-size: clamp(22.6px, 1.9vw, 29.6px); }
-.sg-img { height: min(75vh, 780px); min-height: 440px; }
+.gh-figs { display: flex; flex-direction: column; border-top: 1px solid var(--ink); margin-top: 8px; }
+.gh-figs > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: baseline; gap: 16px; padding: 18px 0; border-bottom: 1px solid #C9C2B8; }
+.gh-n { font-size: clamp(40px, 3.6vw, 56px); font-weight: 700; line-height: 1; color: var(--ink); letter-spacing: -0.02em; }
+
+/* Flight-time scale */
+.gh-head { grid-template-columns: 5fr 7fr; gap: clamp(32px, 6vw, 112px); align-items: end; margin-bottom: clamp(48px, 6vw, 88px); }
+.ft { position: relative; height: 380px; margin-right: clamp(0px, 4vw, 64px); }
+.ft-axis { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--ink); }
+.ft-tick { position: absolute; top: 50%; left: calc(var(--p) * 1%); width: 1px; height: 12px; margin-top: -6px; background: var(--ink); }
+.ft-tick i { position: absolute; top: 18px; left: 0; transform: translateX(-50%); font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--field-line); white-space: nowrap; }
+.ft-tick:first-of-type i { transform: none; }
+.ft-tick:last-of-type i { transform: translateX(-100%); }
+.ft-c { position: absolute; left: calc(var(--p) * 1%); width: 0; }
+.ft-c.up { bottom: 50%; }
+.ft-c.dn { top: 50%; }
+.ft-dot { position: absolute; left: -4px; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); }
+.ft-c.up .ft-dot { bottom: -4px; }
+.ft-c.dn .ft-dot { top: -4px; }
+.ft-stem { position: absolute; left: 0; width: 1px; height: 56px; background: #C9C2B8; }
+.ft-c.up .ft-stem { bottom: 0; }
+.ft-c.dn .ft-stem { top: 0; }
+.ft-l { position: absolute; left: 0; display: flex; flex-direction: column; gap: 6px; width: max-content; max-width: 240px; padding-left: 14px; }
+.ft-c.up .ft-l { bottom: 44px; }
+.ft-c.dn .ft-l { top: 44px; }
+.ft-c.r .ft-l { left: auto; right: 0; padding-left: 0; padding-right: 14px; text-align: right; align-items: flex-end; }
+.ft-t { font-size: 11px; font-weight: 700; letter-spacing: .2em; color: var(--ink); }
+.ft-city { font-size: clamp(22px, 1.8vw, 30px); color: var(--ink); line-height: 1; }
+.ft-c .ovh { font-size: 9px; letter-spacing: .22em; }
+.ft-note { margin-top: 32px; font-size: 10px; letter-spacing: .2em; color: var(--field-line); }
+
+/* By air or by road */
+.gh-dip { gap: clamp(32px, 6vw, 112px); align-items: start; }
+.gh-opt { display: flex; flex-direction: column; gap: 20px; }
+.gh-opt > .img { aspect-ratio: 4 / 5; margin-bottom: 12px; }
+.gh-opt h3 { margin: 0; font-size: clamp(32px, 2.8vw, 48px); }
+.gh-opt .body { max-width: 440px; }
+.gh-low { margin-top: clamp(80px, 12vw, 200px); }
+
+/* Sleeping Giant */
+.gh-sg { grid-template-columns: 7fr 5fr; gap: clamp(40px, 6vw, 112px); align-items: end; }
+.sg-img { height: min(85vh, 900px); min-height: 520px; }
+.gh-mile { margin: 0; font-size: clamp(72px, 9vw, 148px); font-weight: 300; line-height: .9; letter-spacing: -0.03em; color: var(--ink); text-transform: uppercase; }
+.gh-mile b { font-weight: 700; }
+
+/* Good to know */
+.gh-notes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(24px, 3vw, 48px); }
+.gh-notes > div { display: flex; flex-direction: column; gap: 14px; padding-top: 24px; border-top: 1px solid var(--ink); }
+.gh-notes h3 { margin: 0; font-size: clamp(24px, 1.8vw, 30px); }
 
 @media (max-width: 900px) {
-  .road { grid-template-columns: minmax(0, 1fr); }
-  .rt-h h4 { font-size: 20px; }
-  .tall-ph { height: min(70svh, 720px); }
-  .sg-img { height: min(75svh, 780px); }
+  .jl { gap: 8px; font-size: 9px; letter-spacing: .16em; }
+  .jl-stop { gap: 6px; }
+  .jl-stop i { width: 5px; height: 5px; }
+  .gh-intro, .gh-panel, .gh-head, .gh-sg { grid-template-columns: minmax(0, 1fr); }
+  .gh-panel { padding: 40px 20px; background: #fff; }
+  .gh-figs > div { grid-template-columns: 64px minmax(0, 1fr); }
+  .gh-low { margin-top: 0; }
+  .sg-img { height: 440px; min-height: 0; }
+  .gh-notes { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  /* flight-time scale turns vertical */
+  .ft { height: 980px; margin-right: 0; }
+  .ft-axis { left: 50%; right: auto; top: 0; bottom: 0; width: 1px; height: auto; }
+  .ft-tick { top: calc(var(--p) * 1%); left: 50%; width: 12px; height: 1px; margin: 0 0 0 -6px; }
+  .ft-tick i { top: -6px; left: 18px; transform: none !important; font-size: 9px; }
+  .ft-c { top: calc(var(--p) * 1%) !important; bottom: auto !important; left: 50%; height: 0; }
+  .ft-dot { left: -4px !important; top: -4px !important; bottom: auto !important; }
+  .ft-stem { top: 0 !important; bottom: auto !important; height: 1px; width: 28px; }
+  .ft-c.up .ft-stem { left: auto; right: 0; }
+  .ft-l { top: -10px !important; bottom: auto !important; width: 150px; }
+  .ft-c.up .ft-l { left: auto; right: 0; padding: 0 36px 0 0; text-align: right; align-items: flex-end; }
+  .ft-c.dn .ft-l, .ft-c.dn.r .ft-l { left: 0; right: auto; padding: 0 0 0 36px; text-align: left; align-items: flex-start; }
+  .ft-city { font-size: 22px; }
 }

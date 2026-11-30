@@ -1,14 +1,44 @@
 /* About Belize */
 
-.nature { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
-.nature figure { margin: 0; display: flex; flex-direction: column; gap: 12px; }
-.nature .big { height: min(70vh, 680px); min-height: 380px; }
-.nature-side { display: flex; flex-direction: column; gap: 16px; }
-.nature-side figure { flex: 1; }
-.nature-side .img { flex: 1; min-height: 200px; }
-.culture-ph { min-height: min(80vh, 820px); display: flex; align-items: center; justify-content: center; color: #4F4A43; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; text-align: center; padding: 16px; }
+.phl { display: flex; align-items: center; justify-content: center; color: #4F4A43; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; text-align: center; padding: 16px; }
+
+/* At a glance: full-width photo + slim facts line */
+.fband { padding: 0 var(--gutter); display: flex; flex-direction: column; gap: clamp(32px, 3vw, 48px); }
+.fimg { width: min(1234px, 100%); align-self: center; height: min(84.3vh, 900px); min-height: 520px; }
+.fline { width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; }
+.fl { display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 1px solid var(--ink); }
+.fv { font-size: clamp(18px, 1.6vw, 24px); font-weight: 300; color: var(--ink); letter-spacing: .04em; text-transform: uppercase; }
+.fv b { font-weight: 700; }
+
+/* The country: story rows */
+.story { padding-top: 64px; gap: 64px; }
+.xp-list { gap: 8px; }
+.story .xp-txt h3 { font-size: clamp(40px, 3.8vw, 64px); }
+.story .xp-txt .body { max-width: 400px; }
+
+/* Photo break */
+.trio-sec { padding: 64px 0; overflow: hidden; }
+.trio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 104px); align-items: center; padding: 0 var(--gutter); }
+.trio .img { height: min(72vh, 760px); min-height: 420px; }
+.trio .img:first-child, .trio .img:last-child { height: calc(min(72vh, 760px) * 0.62); min-height: 280px; }
+
+/* Life in Belize */
+.life { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 6vw, 112px); align-items: stretch; }
+.life-img { min-height: 560px; }
+.lvl { display: flex; flex-direction: column; border-bottom: 1px solid var(--line); }
+.lv { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: start; padding: 28px 0; border-top: 1px solid var(--line); }
+.lv h3 { margin: 0; font-size: clamp(25.3px, 2vw, 34.5px); }
 
 @media (max-width: 900px) {
-  .nature .big { height: min(70svh, 680px); }
-  .culture-ph { min-height: min(80svh, 820px); }
+  .fimg { width: 100%; height: auto; aspect-ratio: 3 / 2; min-height: 0; }
+  .fline { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+  .story { margin-top: 72px; }
+  .xp-list { gap: 64px; }
+  .xp-txt, .xp.rev .xp-txt { padding: 40px 24px; }
+  .trio { gap: 12px; padding: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr) minmax(0, 1fr); width: calc(100% + 150px); margin-left: -75px; }
+  .trio .img { height: 340px; min-height: 0; }
+  .trio .img:first-child, .trio .img:last-child { height: 220px; min-height: 0; }
+  .life { grid-template-columns: minmax(0, 1fr); }
+  .life-img { min-height: 360px; }
+  .lv { grid-template-columns: minmax(0, 1fr); gap: 10px; }
 }

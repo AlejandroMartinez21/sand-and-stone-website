@@ -13,9 +13,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,700;0,800;1,300&display=swap">
-<link rel="stylesheet" href="css/tokens.css?v=4b21d986">
-<link rel="stylesheet" href="css/site.css?v=98ab9664">
-<link rel="stylesheet" href="css/pages/vip-stay.css?v=66458903">
+<link rel="stylesheet" href="css/tokens.css?v=6f1cf96c">
+<link rel="stylesheet" href="css/site.css?v=c32f5851">
+<link rel="stylesheet" href="css/pages/vip-stay.css?v=5fa5022e">
 </head>
 <body data-inquire="#request">
 
@@ -46,21 +46,33 @@
 <!-- partial:mobile-menu -->
 <nav class="m-menu" id="m-menu" aria-label="Mobile menu" hidden>
   <div class="m-top"><a href="index.html"><img class="m-logo" src="images/logo-sand-and-stone.png" alt="Sand &amp; Stone Real Estate — home"></a><button type="button" class="m-close" aria-label="Close menu">×</button></div>
-  <a class="m-l" href="index.html">Home</a>
-  <p class="ovh">Properties</p>
-  <a class="m-l" href="duna.html">Duna</a>
-  <a class="m-l" href="at-duna.html">At Duna</a>
-  <a class="m-l" href="jade-estates.html">Jade Estates</a>
-  <p class="ovh">About</p>
-  <a class="m-l" href="about.html">About Sand &amp; Stone</a>
-  <a class="m-l" href="getting-to-belize.html">Getting Here</a>
-  <a class="m-l" href="about-belize.html">About Belize</a>
-  <a class="m-l" href="faq.html">FAQ</a>
-  <p class="ovh">More</p>
-  <a class="m-l" href="index.html#journal">Journal</a>
-  <a class="m-l" href="contact.html">Contact Us</a>
-  <a class="m-l" href="vip-stay.html">VIP Stay</a>
-  <a class="m-l" href="careers.html">Career Opportunities</a>
+  <a class="m-p m-first" href="index.html">Home</a>
+  <div class="m-g">
+    <button type="button" class="m-p m-acc" aria-expanded="false" aria-controls="m-g-props"><span>Properties</span><span class="m-ic" aria-hidden="true">+</span></button>
+    <div class="m-kids" id="m-g-props" hidden>
+      <a class="m-l" href="duna.html">Duna</a>
+      <a class="m-l" href="at-duna.html">At Duna</a>
+      <a class="m-l" href="jade-estates.html">Jade Estates</a>
+    </div>
+  </div>
+  <div class="m-g">
+    <button type="button" class="m-p m-acc" aria-expanded="false" aria-controls="m-g-about"><span>About</span><span class="m-ic" aria-hidden="true">+</span></button>
+    <div class="m-kids" id="m-g-about" hidden>
+      <a class="m-l" href="about.html">About Sand &amp; Stone</a>
+      <a class="m-l" href="getting-to-belize.html">Getting Here</a>
+      <a class="m-l" href="about-belize.html">About Belize</a>
+      <a class="m-l" href="faq.html">FAQ</a>
+    </div>
+  </div>
+  <div class="m-g">
+    <button type="button" class="m-p m-acc" aria-expanded="false" aria-controls="m-g-more"><span>More</span><span class="m-ic" aria-hidden="true">+</span></button>
+    <div class="m-kids" id="m-g-more" hidden>
+      <a class="m-l" href="index.html#journal">Journal</a>
+      <a class="m-l" href="contact.html">Contact Us</a>
+      <a class="m-l" href="vip-stay.html">VIP Stay</a>
+      <a class="m-l" href="careers.html">Career Opportunities</a>
+    </div>
+  </div>
   <a class="btn" href="contact.html" style="margin-top:32px;align-self:stretch">Inquire</a>
 </nav>
 <!-- /partial:mobile-menu -->
@@ -85,9 +97,9 @@
     <p class="sub" style="padding-top:8px">A VIP Stay is your invitation to live a few days the way our owners do — at our resorts, on our properties, with our team looking after every detail.</p>
   </div>
   <div class="g3" style="gap:48px">
-    <div class="ruled"><h3 class="serif ed caps h-sm">Why we <b>offer it</b></h3><p class="body">Buying in a new country is a big decision. We'd rather you see the land, the homes and the community for yourself.</p></div>
-    <div class="ruled"><h3 class="serif ed caps h-sm">No <b>obligation</b></h3><p class="body">Your stay comes with no pressure to purchase. Come, explore, ask every question, and decide in your own time.</p></div>
-    <div class="ruled"><h3 class="serif ed caps h-sm">The Belize Collection, <b>firsthand</b></h3><p class="body">Stay at our resorts, dine at our restaurants and experience the service that comes with ownership.</p></div>
+    <div class="ruled"><h3 class="serif ed h-sub">Why we <b>offer it</b></h3><p class="body">Buying in a new country is a big decision. We'd rather you see the land, the homes and the community for yourself.</p></div>
+    <div class="ruled"><h3 class="serif ed h-sub">No <b>obligation</b></h3><p class="body">Your stay comes with no pressure to purchase. Come, explore, ask every question, and decide in your own time.</p></div>
+    <div class="ruled"><h3 class="serif ed h-sub">The Belize Collection, <b>firsthand</b></h3><p class="body">Stay at our resorts, dine at our restaurants and experience the service that comes with ownership.</p></div>
   </div>
 </section>
 
@@ -98,11 +110,11 @@
     <h2 class="serif ed caps h-lg">Your stay <b>includes</b></h2>
   </div>
   <div class="strip inc">
-    <div><span class="serif ed caps v"><b>Accommodations</b></span><span class="d">[Nights at one of our resorts]</span></div>
-    <div><span class="serif ed caps v"><b>Logistics</b></span><span class="d">[Airport pickup &amp; local transfers]</span></div>
-    <div><span class="serif ed caps v"><b>Meals</b></span><span class="d">[Dining at our restaurants]</span></div>
-    <div><span class="serif ed caps v"><b>Amenities</b></span><span class="d">[Resort amenities during your stay]</span></div>
-    <div><span class="serif ed caps v">Property <b>Tours</b></span><span class="d">[Guided tours of our developments]</span></div>
+    <div><span class="serif ed v"><b>Accommodations</b></span><span class="d">[Nights at one of our resorts]</span></div>
+    <div><span class="serif ed v"><b>Logistics</b></span><span class="d">[Airport pickup &amp; local transfers]</span></div>
+    <div><span class="serif ed v"><b>Meals</b></span><span class="d">[Dining at our restaurants]</span></div>
+    <div><span class="serif ed v"><b>Amenities</b></span><span class="d">[Resort amenities during your stay]</span></div>
+    <div><span class="serif ed v">Property <b>Tours</b></span><span class="d">[Guided tours of our developments]</span></div>
   </div>
 </section>
 
@@ -112,10 +124,10 @@
     <p class="ovh">Beyond The Tour</p>
     <h2 class="serif ed caps h-lg">Explore while <b>you're here</b></h2>
   </div>
-  <div class="g3" style="gap:16px">
-    <div class="card"><span class="img" style="background-image:url('images/palm-beach-pier.jpg')"></span><span class="card-t"><span class="serif ed caps"><b>Nature</b></span><span class="d">The reef, the rainforest and the rivers.</span></span></div>
-    <div class="card"><span class="img" style="background-image:url('images/xunantunich-temple.jpg')"></span><span class="card-t"><span class="serif ed caps">Local <b>Cultures</b></span><span class="d">Maya history, Garifuna rhythm, Belizean food.</span></span></div>
-    <div class="card"><span class="img" style="background-image:url('images/family-beach-swing.jpg')"></span><span class="card-t"><span class="serif ed caps">Onsite <b>Activities</b></span><span class="d">[Kayaking, beach days, resort activities]</span></span></div>
+  <div class="g3 inc-cards" style="gap:16px">
+    <div class="card"><span class="img" style="background-image:url('images/palm-beach-pier.jpg')"></span><span class="card-t"><span class="serif ed"><b>Nature</b></span><span class="d">The reef, the rainforest and the rivers.</span></span></div>
+    <div class="card"><span class="img" style="background-image:url('images/xunantunich-temple.jpg')"></span><span class="card-t"><span class="serif ed">Local <b>Cultures</b></span><span class="d">Maya history, Garifuna rhythm, Belizean food.</span></span></div>
+    <div class="card"><span class="img" style="background-image:url('images/family-beach-swing.jpg')"></span><span class="card-t"><span class="serif ed">Onsite <b>Activities</b></span><span class="d">[Kayaking, beach days, resort activities]</span></span></div>
   </div>
 </section>
 
@@ -236,6 +248,6 @@
 <!-- /partial:footer -->
 
 </div>
-<script src="js/main.js?v=96bcf56f"></script>
+<script src="js/main.js?v=43d7df80"></script>
 </body>
 </html>

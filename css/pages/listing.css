@@ -31,7 +31,7 @@
 .sim a { display: flex; flex-direction: column; gap: 14px; text-decoration: none; color: var(--ink); }
 .sim .img { aspect-ratio: 4 / 3; transition: opacity .3s; }
 .sim a:hover .img { opacity: .88; }
-.sim .t { font-size: 24.4px; }
+.sim .t { font-size: 28px; }
 .sim .d { font-size: 16px; color: var(--muted); }
 
 /* Lightbox */

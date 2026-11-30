@@ -63,7 +63,20 @@
       burger.setAttribute('aria-expanded', String(open));
       (open ? close : burger).focus();
     };
-    burger.addEventListener('click', function () { setMenu(true); });
+    /* accordion groups: one open at a time, all closed when the menu opens */
+    var accs = $$('.m-acc', menu);
+    var setGroup = function (open) {
+      accs.forEach(function (b) {
+        var on = b === open;
+        b.setAttribute('aria-expanded', String(on));
+        $('.m-ic', b).textContent = on ? '−' : '+';
+        document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+      });
+    };
+    accs.forEach(function (b) {
+      b.addEventListener('click', function () { setGroup(b.getAttribute('aria-expanded') === 'true' ? null : b); });
+    });
+    burger.addEventListener('click', function () { setGroup(null); setMenu(true); });
     close.addEventListener('click', function () { setMenu(false); });
     menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) setMenu(false); });

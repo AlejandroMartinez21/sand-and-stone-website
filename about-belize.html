@@ -13,9 +13,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,700;0,800;1,300&display=swap">
-<link rel="stylesheet" href="css/tokens.css?v=4b21d986">
-<link rel="stylesheet" href="css/site.css?v=98ab9664">
-<link rel="stylesheet" href="css/pages/about-belize.css?v=bd762e1b">
+<link rel="stylesheet" href="css/tokens.css?v=6f1cf96c">
+<link rel="stylesheet" href="css/site.css?v=c32f5851">
+<link rel="stylesheet" href="css/pages/about-belize.css?v=f8fb5991">
 </head>
 <body data-inquire="contact.html">
 
@@ -46,21 +46,33 @@
 <!-- partial:mobile-menu -->
 <nav class="m-menu" id="m-menu" aria-label="Mobile menu" hidden>
   <div class="m-top"><a href="index.html"><img class="m-logo" src="images/logo-sand-and-stone.png" alt="Sand &amp; Stone Real Estate — home"></a><button type="button" class="m-close" aria-label="Close menu">×</button></div>
-  <a class="m-l" href="index.html">Home</a>
-  <p class="ovh">Properties</p>
-  <a class="m-l" href="duna.html">Duna</a>
-  <a class="m-l" href="at-duna.html">At Duna</a>
-  <a class="m-l" href="jade-estates.html">Jade Estates</a>
-  <p class="ovh">About</p>
-  <a class="m-l" href="about.html">About Sand &amp; Stone</a>
-  <a class="m-l" href="getting-to-belize.html">Getting Here</a>
-  <a class="m-l" href="about-belize.html">About Belize</a>
-  <a class="m-l" href="faq.html">FAQ</a>
-  <p class="ovh">More</p>
-  <a class="m-l" href="index.html#journal">Journal</a>
-  <a class="m-l" href="contact.html">Contact Us</a>
-  <a class="m-l" href="vip-stay.html">VIP Stay</a>
-  <a class="m-l" href="careers.html">Career Opportunities</a>
+  <a class="m-p m-first" href="index.html">Home</a>
+  <div class="m-g">
+    <button type="button" class="m-p m-acc" aria-expanded="false" aria-controls="m-g-props"><span>Properties</span><span class="m-ic" aria-hidden="true">+</span></button>
+    <div class="m-kids" id="m-g-props" hidden>
+      <a class="m-l" href="duna.html">Duna</a>
+      <a class="m-l" href="at-duna.html">At Duna</a>
+      <a class="m-l" href="jade-estates.html">Jade Estates</a>
+    </div>
+  </div>
+  <div class="m-g">
+    <button type="button" class="m-p m-acc" aria-expanded="false" aria-controls="m-g-about"><span>About</span><span class="m-ic" aria-hidden="true">+</span></button>
+    <div class="m-kids" id="m-g-about" hidden>
+      <a class="m-l" href="about.html">About Sand &amp; Stone</a>
+      <a class="m-l" href="getting-to-belize.html">Getting Here</a>
+      <a class="m-l" href="about-belize.html">About Belize</a>
+      <a class="m-l" href="faq.html">FAQ</a>
+    </div>
+  </div>
+  <div class="m-g">
+    <button type="button" class="m-p m-acc" aria-expanded="false" aria-controls="m-g-more"><span>More</span><span class="m-ic" aria-hidden="true">+</span></button>
+    <div class="m-kids" id="m-g-more" hidden>
+      <a class="m-l" href="index.html#journal">Journal</a>
+      <a class="m-l" href="contact.html">Contact Us</a>
+      <a class="m-l" href="vip-stay.html">VIP Stay</a>
+      <a class="m-l" href="careers.html">Career Opportunities</a>
+    </div>
+  </div>
   <a class="btn" href="contact.html" style="margin-top:32px;align-self:stretch">Inquire</a>
 </nav>
 <!-- /partial:mobile-menu -->
@@ -82,52 +94,77 @@
   </div>
 </section>
 
-<!-- ============ THE COUNTRY ============ -->
-<section class="sec tt stack" style="gap:40px">
-  <div class="head-stack">
-    <p class="ovh">At A Glance</p>
-    <h2 class="serif ed caps h-lg">The <b>country</b></h2>
-  </div>
-  <div class="strip lined-b">
-    <div><span class="ovh">Capital</span><span class="serif ed caps v"><b>Belmopan</b></span></div>
-    <div><span class="ovh">Language</span><span class="serif ed caps v"><b>English</b></span></div>
-    <div><span class="ovh">Currency</span><span class="serif ed caps v">BZ$ <b>2 : 1 USD</b></span></div>
-    <div><span class="ovh">Time Zone</span><span class="serif ed caps v"><b>UTC−6</b></span></div>
-    <div><span class="ovh">Coastline</span><span class="serif ed caps v"><b>Caribbean</b> Sea</span></div>
+<!-- ============ AT A GLANCE — full-width photo, facts as a slim line ============ -->
+<section class="tt fband" aria-label="Belize at a glance">
+  <div class="fimg img" role="img" aria-label="Belize landscape" style="background-image:url('images/hero-rainforest-villas.jpg')"></div>
+  <div class="fline">
+    <div class="fl"><span class="ovh">Capital</span><span class="fv"><b>Belmopan</b></span></div>
+    <div class="fl"><span class="ovh">Language</span><span class="fv"><b>English</b></span></div>
+    <div class="fl"><span class="ovh">Currency</span><span class="fv">BZ$2 : <b>US$1</b></span></div>
+    <div class="fl"><span class="ovh">Time Zone</span><span class="fv"><b>UTC−6</b></span></div>
+    <div class="fl"><span class="ovh">Coastline</span><span class="fv"><b>Caribbean</b> Sea</span></div>
   </div>
 </section>
 
-<!-- ============ NATURE ============ -->
-<section class="sec tt stack" style="gap:48px">
-  <div class="g2 gap-xl" style="align-items:end">
-    <div class="head-stack">
-      <p class="ovh">Nature</p>
-      <h2 class="serif ed caps h-lg">Belize's <b>nature</b></h2>
+<!-- ============ THE COUNTRY — alternating 50/50 rows, small photo over the seam ============ -->
+<section class="story stack">
+  <div class="head-c" style="padding:0 24px">
+    <p class="ovh">The Country</p>
+    <h2 class="serif ed caps h-lg">Reef, rainforest <b>&amp; ruins</b></h2>
+  </div>
+  <div class="xp-list stack">
+    <article class="xp">
+      <div class="xp-wide img" role="img" aria-label="The Caribbean coast from above" style="background-image:url('images/aerial-coast-dusk.jpg')"></div>
+      <div class="xp-small img" role="img" aria-label="Palm-lined beach" style="background-image:url('images/palm-beach-pier.jpg')"></div>
+      <div class="xp-txt"><p class="ovh">The Coast</p><h3 class="serif ed">The <b>reef</b></h3><p class="body">The Belize Barrier Reef — the largest in the Caribbean — runs the length of the coast, with turquoise water, cayes and palm-lined beaches along the south.</p></div>
+    </article>
+    <article class="xp rev">
+      <div class="xp-wide img" role="img" aria-label="Rainforest and river in the interior" style="background-image:url('images/sibun-river-valley.jpg')"></div>
+      <div class="xp-small ph phl">River &amp; cave detail</div>
+      <div class="xp-txt"><p class="ovh">The Interior</p><h3 class="serif ed">The <b>rainforest</b></h3><p class="body">Inland, rivers, caves and mountain rainforest stretch toward the Maya Mountains — nature is never far away.</p></div>
+    </article>
+    <article class="xp">
+      <div class="xp-wide img" role="img" aria-label="Ancient Maya temple" style="background-image:url('images/xunantunich-temple.jpg');background-position:center 40%"></div>
+      <div class="xp-small ph phl">Carved stone detail</div>
+      <div class="xp-txt"><p class="ovh">History</p><h3 class="serif ed">Maya <b>heritage</b></h3><p class="body">Ancient Maya cities rise above the forest canopy, a reminder of the civilisation that shaped this land for thousands of years.</p></div>
+    </article>
+    <article class="xp rev">
+      <div class="xp-wide img" role="img" aria-label="Village life in Hopkins" style="background-image:url('images/duna-villa-bedroom.webp')"></div>
+      <div class="xp-small ph phl">Garifuna drumming</div>
+      <div class="xp-txt"><p class="ovh">Culture</p><h3 class="serif ed">The <b>people</b></h3><p class="body">Belize is a meeting point of cultures — Kriol, Garifuna, Maya, Mestizo and more. Hopkins, home to Duna, is a Garifuna village known for its drumming and warm welcome.</p></div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ PHOTO BREAK — three photos, larger centre ============ -->
+<section class="trio-sec" aria-label="Photos of Belize">
+  <div class="trio">
+    <div class="img" role="img" aria-label="Aerial coastline" style="background-image:url('images/aerial-coast-dusk.jpg');background-position:20% center"></div>
+    <div class="img" role="img" aria-label="Beach and pier" style="background-image:url('images/palm-beach-pier.jpg')"></div>
+    <div class="img" role="img" aria-label="Rainforest" style="background-image:url('images/sibun-river-valley.jpg');background-position:70% center"></div>
+  </div>
+</section>
+
+<!-- ============ LIFE IN BELIZE — tall photo beside a ruled list ============ -->
+<section class="sec tt">
+  <div class="life">
+    <div class="img life-img" role="img" aria-label="Family on a beach swing" style="background-image:url('images/family-beach-swing.jpg')"></div>
+    <div class="stack" style="justify-content:center;gap:32px">
+      <div class="head-stack">
+        <p class="ovh">Everyday</p>
+        <h2 class="serif ed caps h-lg">Life <b>in Belize</b></h2>
+      </div>
+      <div class="lvl">
+        <div class="lv"><h3 class="serif ed">English <b>speaking</b></h3><p class="body">English is the official language, which makes buying, building and settling in straightforward.</p></div>
+        <div class="lv"><h3 class="serif ed">Close to <b>home</b></h3><p class="body">A short flight from major North American cities, so family and friends are never far away.</p></div>
+        <div class="lv"><h3 class="serif ed">Year-round <b>warmth</b></h3><p class="body">A tropical climate means outdoor living is part of every day, by the sea or in the hills.</p></div>
+      </div>
     </div>
-    <p class="body">From the turquoise water of the Belize Barrier Reef to rivers, caves and mountain rainforest inland, nature is never far away.</p>
-  </div>
-  <div class="nature">
-    <figure><div class="img big" role="img" aria-label="Caribbean coastline from above" style="background-image:url('images/aerial-coast-dusk.jpg')"></div><figcaption class="cap">The Caribbean coast and the Belize Barrier Reef.</figcaption></figure>
-    <div class="nature-side">
-      <figure><div class="img" role="img" aria-label="Rainforest valley" style="background-image:url('images/sibun-river-valley.jpg')"></div><figcaption class="cap">Rivers and rainforest in the interior.</figcaption></figure>
-      <figure><div class="img" role="img" aria-label="Palm-lined beach" style="background-image:url('images/palm-beach-pier.jpg')"></div><figcaption class="cap">Palm-lined beaches along the southern coast.</figcaption></figure>
-    </div>
   </div>
 </section>
 
-<!-- ============ LOCAL CULTURE ============ -->
-<section class="g2 split">
-  <div class="col" style="justify-content:center;padding:64px var(--gutter-wide)">
-    <p class="ovh">Culture</p>
-    <h2 class="serif ed caps h-lg">The local <b>culture</b></h2>
-    <p class="body" style="max-width:480px">Belize is a meeting point of cultures — Kriol, Garifuna, Maya, Mestizo and more — each with its own music, food and traditions. Hopkins, home to Duna, is a Garifuna village known for its drumming and warm welcome.</p>
-    <a class="link" href="index.html#journal">Read The Journal</a>
-  </div>
-  <div class="ph culture-ph">Local culture image — music, food, village life</div>
-</section>
-
-<!-- ============ FIND YOUR PLACE ============ -->
-<section class="hero full-h bg" style="margin-top:64px;background-image:url('images/villa-pool-modern.jpg')">
+<!-- ============ CLOSING CTA — FIND YOUR PLACE ============ -->
+<section class="hero full-h bg" style="background-image:url('images/villa-pool-modern.jpg')">
   <div class="hero-in" style="gap:28px">
     <p class="ovh">Own In Belize</p>
     <h2 class="serif ed caps" style="font-size:clamp(41.8px, 5.2vw, 83.5px)">Find <b>your place</b></h2>
@@ -135,34 +172,6 @@
   </div>
 </section>
 
-<!-- ============ LIFE IN BELIZE ============ -->
-<section class="sec stack" style="gap:56px">
-  <div class="head-stack" style="max-width:760px">
-    <p class="ovh">Everyday</p>
-    <h2 class="serif ed caps h-lg">Life <b>in Belize</b></h2>
-  </div>
-  <div class="g3" style="gap:48px">
-    <div class="ruled"><h3 class="serif ed caps h-sm">English <b>speaking</b></h3><p class="body">English is the official language, which makes buying, building and settling in straightforward.</p></div>
-    <div class="ruled"><h3 class="serif ed caps h-sm">Close to <b>home</b></h3><p class="body">A short flight from major North American cities, so family and friends are never far away.</p></div>
-    <div class="ruled"><h3 class="serif ed caps h-sm">Year-round <b>warmth</b></h3><p class="body">A tropical climate means outdoor living is part of every day, by the sea or in the hills.</p></div>
-  </div>
-</section>
-
-<!-- ============ EXPLORE BELIZE ============ -->
-<section class="sec tt stack" style="gap:48px">
-  <div class="sec-head">
-    <div class="head-stack">
-      <p class="ovh">Explore</p>
-      <h2 class="serif ed caps h-lg">Explore <b>Belize</b></h2>
-    </div>
-    <a class="link" href="index.html#journal">View The Journal</a>
-  </div>
-  <div class="g3" style="gap:16px">
-    <a class="card" href="index.html#journal"><span class="img" style="background-image:url('images/xunantunich-temple.jpg')"></span><span class="card-t"><span class="ovh">History</span><span class="serif ed caps">Maya <b>sites</b></span></span></a>
-    <a class="card" href="index.html#journal"><span class="img" style="background-image:url('images/palm-beach-pier.jpg')"></span><span class="card-t"><span class="ovh">Coast</span><span class="serif ed caps">The <b>reef</b></span></span></a>
-    <a class="card" href="index.html#journal"><span class="img" style="background-image:url('images/sibun-river-valley.jpg')"></span><span class="card-t"><span class="ovh">Interior</span><span class="serif ed caps">The <b>jungle</b></span></span></a>
-  </div>
-</section>
 <!-- ============ CONTACT FORM (shared) ============ -->
 <!-- partial:contact-form -->
 <section id="contact" class="sec form-sec">
@@ -187,7 +196,6 @@
   </div>
 </section>
 <!-- /partial:contact-form -->
-
 </main>
 
 <!-- partial:footer -->
@@ -239,6 +247,6 @@
 <!-- /partial:footer -->
 
 </div>
-<script src="js/main.js?v=96bcf56f"></script>
+<script src="js/main.js?v=43d7df80"></script>
 </body>
 </html>

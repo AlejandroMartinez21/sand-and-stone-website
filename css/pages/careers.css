@@ -2,7 +2,7 @@
 
 .roles { border-bottom: 1px solid var(--line); }
 .role { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 24px; align-items: center; padding: 28px 0; border-top: 1px solid var(--line); }
-.role h3 { margin: 0; font-size: 22.6px; color: var(--ink); }
+.role h3 { margin: 0; font-size: 26px; color: var(--ink); }
 .role .ovh { font-size: 10px; }
 
 @media (max-width: 900px) {

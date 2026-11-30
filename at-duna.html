@@ -13,9 +13,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,700;0,800;1,300&display=swap">
-<link rel="stylesheet" href="css/tokens.css?v=4b21d986">
-<link rel="stylesheet" href="css/site.css?v=98ab9664">
-<link rel="stylesheet" href="css/pages/at-duna.css?v=a82e6212">
+<link rel="stylesheet" href="css/tokens.css?v=6f1cf96c">
+<link rel="stylesheet" href="css/site.css?v=c32f5851">
+<link rel="stylesheet" href="css/pages/at-duna.css?v=5d646824">
 </head>
 <body data-inquire="contact.html">
 
@@ -46,21 +46,33 @@
 <!-- partial:mobile-menu -->
 <nav class="m-menu" id="m-menu" aria-label="Mobile menu" hidden>
   <div class="m-top"><a href="index.html"><img class="m-logo" src="images/logo-sand-and-stone.png" alt="Sand &amp; Stone Real Estate — home"></a><button type="button" class="m-close" aria-label="Close menu">×</button></div>
-  <a class="m-l" href="index.html">Home</a>
-  <p class="ovh">Properties</p>
-  <a class="m-l" href="duna.html">Duna</a>
-  <a class="m-l" href="at-duna.html">At Duna</a>
-  <a class="m-l" href="jade-estates.html">Jade Estates</a>
-  <p class="ovh">About</p>
-  <a class="m-l" href="about.html">About Sand &amp; Stone</a>
-  <a class="m-l" href="getting-to-belize.html">Getting Here</a>
-  <a class="m-l" href="about-belize.html">About Belize</a>
-  <a class="m-l" href="faq.html">FAQ</a>
-  <p class="ovh">More</p>
-  <a class="m-l" href="index.html#journal">Journal</a>
-  <a class="m-l" href="contact.html">Contact Us</a>
-  <a class="m-l" href="vip-stay.html">VIP Stay</a>
-  <a class="m-l" href="careers.html">Career Opportunities</a>
+  <a class="m-p m-first" href="index.html">Home</a>
+  <div class="m-g">
+    <button type="button" class="m-p m-acc" aria-expanded="false" aria-controls="m-g-props"><span>Properties</span><span class="m-ic" aria-hidden="true">+</span></button>
+    <div class="m-kids" id="m-g-props" hidden>
+      <a class="m-l" href="duna.html">Duna</a>
+      <a class="m-l" href="at-duna.html">At Duna</a>
+      <a class="m-l" href="jade-estates.html">Jade Estates</a>
+    </div>
+  </div>
+  <div class="m-g">
+    <button type="button" class="m-p m-acc" aria-expanded="false" aria-controls="m-g-about"><span>About</span><span class="m-ic" aria-hidden="true">+</span></button>
+    <div class="m-kids" id="m-g-about" hidden>
+      <a class="m-l" href="about.html">About Sand &amp; Stone</a>
+      <a class="m-l" href="getting-to-belize.html">Getting Here</a>
+      <a class="m-l" href="about-belize.html">About Belize</a>
+      <a class="m-l" href="faq.html">FAQ</a>
+    </div>
+  </div>
+  <div class="m-g">
+    <button type="button" class="m-p m-acc" aria-expanded="false" aria-controls="m-g-more"><span>More</span><span class="m-ic" aria-hidden="true">+</span></button>
+    <div class="m-kids" id="m-g-more" hidden>
+      <a class="m-l" href="index.html#journal">Journal</a>
+      <a class="m-l" href="contact.html">Contact Us</a>
+      <a class="m-l" href="vip-stay.html">VIP Stay</a>
+      <a class="m-l" href="careers.html">Career Opportunities</a>
+    </div>
+  </div>
   <a class="btn" href="contact.html" style="margin-top:32px;align-self:stretch">Inquire</a>
 </nav>
 <!-- /partial:mobile-menu -->
@@ -78,14 +90,14 @@
 <section id="gallery" class="gallery">
   <div class="gl-solo">
     <div class="img" role="img" aria-label="The shoreline at first light" style="width:min(34vw, 460px);aspect-ratio:1 / 1;background-image:url('images/palm-beach-pier.jpg')"></div>
-    <p class="body gl-p" style="text-align:center">The sun comes up over the Caribbean before the village wakes.</p>
+    <p class="ovh gl-p" style="text-align:center">The sun comes up over the Caribbean before the village wakes.</p>
   </div>
 
   <div class="gl-row" style="grid-template-columns:7fr 5fr">
     <div class="img" role="img" aria-label="Breakfast on the veranda" style="--h:min(88vh, 940px);background-image:url('images/family-breakfast-veranda.jpg')"></div>
     <div class="stack">
       <div class="img" role="img" aria-label="Family on a beach swing" style="--h:min(52vh, 560px);background-image:url('images/family-beach-swing.jpg')"></div>
-      <p class="body gl-p" style="padding:48px clamp(24px, 4vw, 64px)">Slow mornings on the veranda, the kids already on the swing.</p>
+      <p class="ovh gl-p" style="padding:48px clamp(24px, 4vw, 64px)">Slow mornings on the veranda, the kids already on the swing.</p>
     </div>
   </div>
 
@@ -97,7 +109,7 @@
 
   <div class="gl-bleed" style="margin-top:96px">
     <div class="img" role="img" aria-label="Private pool overlooking the coast" style="background-image:url('images/villa-pool-modern.jpg')"></div>
-    <p class="gl-p cap-on">The heat of the day, spent poolside.</p>
+    <p class="ovh gl-p cap-on">The heat of the day, spent poolside.</p>
   </div>
 
   <div class="gl-off">
@@ -107,7 +119,7 @@
 
   <div class="gl-solo">
     <div class="img" role="img" aria-label="Shade by the water" style="width:min(26vw, 360px);aspect-ratio:3 / 4;background-image:url('images/plaza-watercolour.webp');background-position:35% center"></div>
-    <p class="body gl-p" style="text-align:center">Then, nothing at all — a book in the shade and the sound of the sea.</p>
+    <p class="ovh gl-p" style="text-align:center">Then, nothing at all — a book in the shade and the sound of the sea.</p>
   </div>
 
   <div class="gl-row gl-4" style="grid-template-columns:repeat(4, minmax(0, 1fr))">
@@ -118,7 +130,7 @@
   </div>
 
   <div class="gl-row" style="grid-template-columns:5fr 7fr;align-items:end;margin-top:96px">
-    <p class="body gl-p" style="padding:0 clamp(24px, 4vw, 64px) 64px">An afternoon in Hopkins — local food, Garifuna drums and the warm welcome the village is known for.</p>
+    <p class="ovh gl-p" style="padding:0 clamp(24px, 4vw, 64px) 64px">An afternoon in Hopkins — local food, Garifuna drums and the warm welcome the village is known for.</p>
     <div class="img" role="img" aria-label="Hopkins village along the shore" style="--h:min(80vh, 860px);background-image:url('images/aerial-coast-dusk.jpg');background-position:25% center"></div>
   </div>
 
@@ -133,7 +145,7 @@
 
   <div class="gl-row" style="grid-template-columns:7fr 5fr;align-items:end;margin-top:96px">
     <div class="img" role="img" aria-label="Dinner at the beachfront restaurant" style="--h:min(88vh, 940px);background-image:url('images/couple-dining.jpg');background-position:center 40%"></div>
-    <p class="body gl-p" style="padding:0 clamp(24px, 4vw, 64px) 64px">Dinner by the sea, a short walk from your door.</p>
+    <p class="ovh gl-p" style="padding:0 clamp(24px, 4vw, 64px) 64px">Dinner by the sea, a short walk from your door.</p>
   </div>
 
   <div class="gl-solo" style="padding-bottom:32px">
@@ -150,22 +162,22 @@
   <article class="xp">
     <div class="xp-wide img" role="img" aria-label="Calm water along the Duna shore" style="background-image:url('images/palm-beach-pier.jpg')"></div>
     <div class="img xp-small" role="img" aria-label="Guests enjoying the beach" style="background-image:url('images/family-beach-swing.jpg')"></div>
-    <div class="xp-txt"><p class="ovh">On Site</p><h3 class="serif ed caps">Sea <b>Kayaking</b></h3><p class="body">[Paddle the calm water off Duna's shore at your own pace — kayaks available on site.]</p></div>
+    <div class="xp-txt"><p class="ovh">On Site</p><h3 class="serif ed">Sea <b>Kayaking</b></h3><p class="body">[Paddle the calm water off Duna's shore at your own pace — kayaks available on site.]</p></div>
   </article>
   <article class="xp rev">
     <div class="xp-wide img" role="img" aria-label="Aerial view of the coast and reef" style="background-image:url('images/aerial-coast-dusk.jpg')"></div>
     <div class="img xp-small" role="img" aria-label="Clear water by the pool" style="background-image:url('images/infinity-pool-terrace.jpg')"></div>
-    <div class="xp-txt"><p class="ovh">Nearby</p><h3 class="serif ed caps">The <b>Barrier Reef</b></h3><p class="body">Snorkel or dive the Belize Barrier Reef, part of the second-largest reef system in the world, a short boat ride offshore.</p></div>
+    <div class="xp-txt"><p class="ovh">Nearby</p><h3 class="serif ed">The <b>Barrier Reef</b></h3><p class="body">Snorkel or dive the Belize Barrier Reef, part of the second-largest reef system in the world, a short boat ride offshore.</p></div>
   </article>
   <article class="xp">
     <div class="xp-wide img" role="img" aria-label="Duna on the Hopkins coast" style="background-image:url('images/duna-villa-bedroom.webp')"></div>
     <div class="img xp-small" role="img" aria-label="Guests enjoying local food" style="background-image:url('images/couple-dining.jpg');background-position:center 40%"></div>
-    <div class="xp-txt"><p class="ovh">Culture</p><h3 class="serif ed caps">Garifuna <b>Rhythm</b></h3><p class="body">Hopkins is a Garifuna village. Join a drumming session and taste traditional dishes made the local way.</p></div>
+    <div class="xp-txt"><p class="ovh">Culture</p><h3 class="serif ed">Garifuna <b>Rhythm</b></h3><p class="body">Hopkins is a Garifuna village. Join a drumming session and taste traditional dishes made the local way.</p></div>
   </article>
   <article class="xp rev">
     <div class="xp-wide img" role="img" aria-label="Maya temple framed by trees" style="background-image:url('images/xunantunich-temple.jpg');background-position:center 60%"></div>
     <div class="img xp-small" role="img" aria-label="A family day out" style="background-image:url('images/family-breakfast-veranda.jpg')"></div>
-    <div class="xp-txt"><p class="ovh">Day Trip</p><h3 class="serif ed caps">Maya <b>Ruins</b></h3><p class="body">Climb ancient temples rising above the rainforest on a day trip inland.</p></div>
+    <div class="xp-txt"><p class="ovh">Day Trip</p><h3 class="serif ed">Maya <b>Ruins</b></h3><p class="body">Climb ancient temples rising above the rainforest on a day trip inland.</p></div>
   </article>
 </section>
 
@@ -279,6 +291,6 @@
 <!-- /partial:footer -->
 
 </div>
-<script src="js/main.js?v=96bcf56f"></script>
+<script src="js/main.js?v=43d7df80"></script>
 </body>
 </html>

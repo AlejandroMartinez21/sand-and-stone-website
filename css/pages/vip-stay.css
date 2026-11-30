@@ -1,9 +1,11 @@
 /* VIP Stay */
 
 .strip.inc > div { gap: 14px; }
-.strip.inc .v { font-size: 22.6px; }
+.strip.inc .v { font-size: 26px; color: var(--ink); }
+.inc-cards .card-t .ed { font-size: 32px; }
 .strip.inc .d { font-size: 14px; line-height: 1.6; }
 
 @media (max-width: 900px) {
-  .strip.inc .v { font-size: 14px; letter-spacing: .01em !important; }
+  .strip.inc .v { font-size: 26px; }
+  .strip.inc > div:first-child .v { font-size: 16.1px; letter-spacing: .01em; }
 }
