@@ -30,15 +30,17 @@ Each page has one breakpoint at 900px: the desktop layout above it and the phone
 - `js/main.js`: every interaction (header on scroll, sticky Inquire, mobile menu, sliders, carousels, team carousel, map hotspots, FAQ accordion, lightbox, forms).
 - `images/`: site imagery, named by what each image shows.
 
-## Shared header, menu and footer
+## Shared header, menu, contact form and footer
 
-The header, mobile menu and footer are the same on every page. Edit them once in `_partials/`, then copy them into all pages:
+The header, mobile menu, contact form and footer are shared. Edit them once in `_partials/`, then copy them into all pages:
 
 ```
 node tools/sync-partials.mjs
 ```
 
 Each page marks where they go with `<!-- partial:header -->` … `<!-- /partial:header -->` comments. The Inquire button's target comes from the page's `<body data-inquire="…">`.
+
+The **Contact Us form** (`_partials/contact-form.html`, `id="contact"`) sits above the footer on Home, About, About Belize, Getting Here, Duna, At Duna, Jade Estates, Listing and VIP Stay. FAQ, Careers and Contact keep their own forms. Each page sets the preselected property and button style in its marker, for example `<!-- partial:contact-form property="Duna" button="btn btn-t" -->`.
 
 ## Before publishing changes
 
@@ -61,4 +63,4 @@ The stamp is a fingerprint of each file, so visitors never see a page with an ol
 
 ## Forms
 
-All forms (home inquiry, contact, FAQ question, careers, VIP stay, listing inquiry and the footer newsletter) show their thank-you label but don't send anywhere yet. To start receiving submissions, paste a form-service or CRM endpoint into `FORM_ENDPOINT` at the top of `js/main.js` (or set `data-endpoint="…"` on a single form). Submissions are sent as `FormData` with a `form` field naming which form it was.
+All forms (the shared Contact Us form, contact page, FAQ question, careers, VIP stay, listing inquiry and the footer newsletter) show their thank-you label but don't send anywhere yet. To start receiving submissions, paste a form-service or CRM endpoint into `FORM_ENDPOINT` at the top of `js/main.js` (or set `data-endpoint="…"` on a single form). Submissions are sent as `FormData` with a `form` field naming which form it was.

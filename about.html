@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,700;0,800;1,300&display=swap">
 <link rel="stylesheet" href="css/tokens.css?v=4b21d986">
-<link rel="stylesheet" href="css/site.css?v=0438d987">
+<link rel="stylesheet" href="css/site.css?v=98ab9664">
 <link rel="stylesheet" href="css/pages/about.css?v=2ca26c87">
 </head>
 <body data-inquire="contact.html">
@@ -196,6 +196,31 @@
     <a class="btn" href="vip-stay.html">Learn More</a>
   </div>
 </section>
+<!-- ============ CONTACT FORM (shared) ============ -->
+<!-- partial:contact-form -->
+<section id="contact" class="sec form-sec">
+  <div class="form-in cf-in">
+    <div class="head-c">
+      <p class="ovh">Inquire</p>
+      <h2 class="serif ed caps h-lg">Contact <b>Us</b></h2>
+    </div>
+    <form class="g-form" data-form="contact-inquiry" data-success="Thank You — We’ll Be In Touch">
+      <div class="field"><label for="cf-first">First Name</label><input id="cf-first" name="first_name" type="text" autocomplete="given-name" required></div>
+      <div class="field"><label for="cf-last">Last Name</label><input id="cf-last" name="last_name" type="text" autocomplete="family-name" required></div>
+      <div class="field"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="cf-phone">Phone</label><input id="cf-phone" name="phone" type="tel" autocomplete="tel"></div>
+      <div class="field"><label for="cf-interest">I'm Interested In</label>
+        <select id="cf-interest" name="interest"><option>Owning</option><option>Investing</option><option>Building</option><option>Living</option></select></div>
+      <div class="field"><label for="cf-prop">Property</label>
+        <select id="cf-prop" name="property"><option>Any property</option><option>Duna</option><option>Jade Estates</option><option>Sleeping Giant Rainforest Estates</option><option>Cohune Hills</option><option>Cliff Road House</option><option>Resale listings</option></select></div>
+      <div class="field span-all"><label for="cf-msg">Message</label><textarea id="cf-msg" name="message" rows="4"></textarea></div>
+      <div class="form-actions"><button class="btn" type="submit">Send Inquiry</button></div>
+      <p class="form-status" role="status"></p>
+    </form>
+  </div>
+</section>
+<!-- /partial:contact-form -->
+
 </main>
 
 <!-- partial:footer -->

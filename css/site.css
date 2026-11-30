@@ -223,3 +223,6 @@ body.menu-open { overflow: hidden; }
 [data-slide][hidden] { display: none; }
 [data-slide].is-in { animation: slide-in .45s ease; }
 @keyframes slide-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Shared contact form (above the footer) */
+.cf-in { gap: 56px; }
