@@ -40,6 +40,17 @@ node tools/sync-partials.mjs
 
 Each page marks where they go with `<!-- partial:header -->` … `<!-- /partial:header -->` comments. The Inquire button's target comes from the page's `<body data-inquire="…">`.
 
+## Before publishing changes
+
+Run these two commands from the site folder, then commit:
+
+```
+node tools/sync-partials.mjs   # copy the shared header, menu and footer into every page
+node tools/stamp-assets.mjs    # version-stamp CSS/JS links so browsers load the new files
+```
+
+The stamp is a fingerprint of each file, so visitors never see a page with an old, cached stylesheet.
+
 ## Updating content
 
 - **Duna villa availability / Jade lot availability:** edit the JSON block under the map in `duna.html` or `jade-estates.html`. Each unit is `[name, x, y, status]` with status `sold`, `available` or `contract`, plus optional `{ "price", "kind", "specs", "href" }`. The data is sample data from the mockup.
