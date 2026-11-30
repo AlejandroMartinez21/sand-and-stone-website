@@ -17,7 +17,7 @@
 /* Section heads */
 .h-lg { margin: 0; font-size: clamp(34.8px, 4.2vw, 62.6px); }
 .sec-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 24px; }
-.sec-head.rule { border-top: 1px solid #C9C2B6; padding-top: 32px; }
+.sec-head.rule { padding-top: 32px; }
 
 /* Portfolio */
 #portfolio { margin-top: 64px; display: flex; flex-direction: column; gap: clamp(96px, 11vw, 160px); }
