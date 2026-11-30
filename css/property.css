@@ -1,0 +1,86 @@
+/* Sand & Stone — development pages (Duna, Jade Estates):
+   availability map, centre-focus carousel, Live/Invest panels, amenities rows. */
+
+/* ---------- Availability map ---------- */
+.map-wrap { width: 100%; max-width: 1280px; display: flex; flex-direction: column; gap: 24px; }
+.map { position: relative; width: 100%; background-size: 100% 100%; background-repeat: no-repeat; background-position: center; }
+.map-label { position: absolute; top: 16px; left: 16px; color: #4F4A43; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
+.spot.is-open { z-index: 5; }
+.dot { transition: transform .2s; }
+.dot:hover, .dot:focus-visible { transform: scale(1.15); outline: none; }
+.pop { position: absolute; z-index: 6; }
+.pop-sold { left: 50%; bottom: 100%; transform: translateX(-50%); padding-bottom: 12px; }
+.pop-sold > div { background: #fff; color: var(--body); font-size: 13px; font-weight: 400; letter-spacing: .04em; padding: 10px 16px; white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+.pop-right, .pop-left { top: 50%; transform: translateY(-50%); }
+.pop-right { left: 100%; padding-left: 14px; }
+.pop-left { right: 100%; padding-right: 14px; }
+.pop-card { display: flex; flex-direction: column; width: 240px; background: #fff; text-decoration: none; color: var(--ink); box-shadow: 0 10px 30px rgba(0,0,0,.25); text-align: left; }
+.pop-card:hover { color: var(--ink); }
+.pop-img { position: relative; height: 150px; overflow: hidden; background-size: cover; background-position: center; }
+.ribbon { position: absolute; top: 22px; left: -46px; width: 200px; transform: rotate(-35deg); background: var(--status-contract); color: #1F1F1F; text-align: center; font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; padding: 7px 0; box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+.pop-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; }
+.pop-kind { font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.pop-name { font-size: 18px; font-weight: 500; }
+.pop-price { font-size: 18px; font-weight: 300; color: var(--field-line); }
+.pop-specs { font-size: 13px; font-weight: 300; color: var(--body); }
+.pop-cta { margin-top: 12px; align-self: flex-start; display: inline-flex; align-items: center; min-height: 40px; padding: 0 20px; border: 1px solid var(--ink); color: var(--ink); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; transition: background .25s, color .25s; }
+.pop-card:hover .pop-cta { background: var(--ink); color: var(--sand); }
+.legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 32px; font-size: 14px; font-weight: 400; color: var(--body); }
+.legend span { display: inline-flex; align-items: center; gap: 10px; }
+.legend i { width: 16px; height: 16px; border-radius: 50%; }
+
+/* ---------- Centre-focus carousel ---------- */
+.c3 { display: flex; flex-direction: column; align-items: center; gap: 40px; }
+.c3-stage { position: relative; width: 100%; height: clamp(360px, 42vw, 600px); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.c3-slide { position: absolute; top: 0; left: 50%; width: 56%; height: 100%; border: 0; padding: 0; cursor: pointer; background-size: cover; background-position: center; transition: transform .7s cubic-bezier(.22,.61,.36,1), filter .7s, opacity .7s; }
+.c3-wash { position: absolute; inset: 0; background: #fff; transition: opacity .7s; pointer-events: none; }
+.c3 .ctrl .dots { gap: 4px; }
+.c3 .dots span { width: 20px; }
+.c3 .dots button[aria-current="true"] span { width: 40px; }
+
+/* ---------- Live / Invest (Build) split panels ---------- */
+.li-wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.li { position: relative; height: min(100vh, 1400px); min-height: 640px; overflow: hidden; background: #fff; }
+.li-img { position: absolute; top: 0; left: 0; right: 0; height: 100%; background-size: cover; background-position: center; transition: height .7s cubic-bezier(.22,.61,.36,1); }
+.li-img::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.28); }
+.li-label { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; text-align: center; }
+.li-label h2 { margin: 0; font-weight: 300; letter-spacing: -0.03em; font-size: clamp(55.7px, 7vw, 111.4px); color: #fff; }
+.li-label .ph-note { position: absolute; top: 24px; opacity: .5; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
+.li-foot { position: absolute; left: 0; right: 0; bottom: 28px; z-index: 1; text-align: center; color: #fff; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; }
+.li-body { position: absolute; top: 50%; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 40px clamp(24px, 6vw, 96px); text-align: center; opacity: 0; transform: translateY(16px); transition: opacity .45s .2s, transform .45s .2s; }
+.li-body .body { max-width: 480px; }
+.li:hover .li-img, .li:focus-within .li-img, .li.is-open .li-img { height: 50%; }
+.li:hover .li-body, .li:focus-within .li-body, .li.is-open .li-body { opacity: 1; transform: none; }
+
+/* ---------- Amenities rows (2 images + centred text, alternating) ---------- */
+.am { padding: 64px 8px; display: flex; flex-direction: column; gap: 32px; }
+.am-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; height: 60vh; min-height: 380px; max-height: 860px; }
+.am-row.rev .am-img { order: 2; }
+.am-img { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; height: 100%; }
+.am-text { background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 20px; padding: 40px clamp(24px, 5vw, 88px); }
+.am-text h3 { margin: 0; font-size: clamp(26.1px, 2.4vw, 38.3px); }
+.am-text .body { max-width: 460px; }
+
+/* Capital gains */
+.cg-in { max-width: 640px; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+.cg-in h2 { margin: 0; font-size: clamp(31.3px, 3.5vw, 52.2px); }
+
+/* ---------- Phone ---------- */
+@media (max-width: 900px) {
+  .c3-slide { width: 72%; }
+  .li-wrap, .am-row { grid-template-columns: minmax(0, 1fr); }
+  .li { height: min(100svh, 1400px); }
+  .am-row { height: auto; min-height: 0; }
+  .am-img { height: 300px; }
+  .am-row.rev .am-img { order: 0; }
+  .am-text { padding-top: 72px; padding-bottom: 72px; }
+  .map .dot { width: 14px; height: 14px; border-width: 2px; }
+  .map-sheet:not(:empty) { display: flex; justify-content: center; }
+  .map-sheet .pop { position: static; transform: none; padding: 0; }
+  .map-sheet .pop-card { width: min(320px, calc(100vw - 32px)); flex-direction: row; }
+  .map-sheet .pop-img { width: 38%; height: auto; flex: none; }
+  .map-sheet .pop-body { padding: 14px 16px; gap: 4px; }
+  .map-sheet .pop-name, .map-sheet .pop-price { font-size: 16px; }
+  .map-sheet .pop-cta { margin-top: 8px; min-height: 36px; padding: 0 14px; }
+  .legend { gap: 20px; }
+}

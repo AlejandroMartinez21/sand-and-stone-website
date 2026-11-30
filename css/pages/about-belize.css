@@ -1,0 +1,14 @@
+/* About Belize */
+
+.nature { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+.nature figure { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.nature .big { height: min(70vh, 680px); min-height: 380px; }
+.nature-side { display: flex; flex-direction: column; gap: 16px; }
+.nature-side figure { flex: 1; }
+.nature-side .img { flex: 1; min-height: 200px; }
+.culture-ph { min-height: min(80vh, 820px); display: flex; align-items: center; justify-content: center; color: #4F4A43; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; text-align: center; padding: 16px; }
+
+@media (max-width: 900px) {
+  .nature .big { height: min(70svh, 680px); }
+  .culture-ph { min-height: min(80svh, 820px); }
+}

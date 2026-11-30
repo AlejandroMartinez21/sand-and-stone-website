@@ -1,0 +1,18 @@
+/* Getting to Belize */
+
+.flight-map { width: 100%; aspect-ratio: 3 / 4; }
+.tall-ph { height: min(70vh, 720px); min-height: 420px; display: flex; align-items: center; justify-content: center; color: #4F4A43; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; text-align: center; padding: 16px; }
+.road { grid-template-columns: 5fr 7fr; align-items: stretch; }
+.road-img { flex: 1; min-height: 420px; }
+.route { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-bottom: 1px solid var(--line); }
+.rt { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px; align-items: start; padding: 32px 0; border-top: 1px solid var(--line); }
+.rt-h { display: flex; flex-direction: column; gap: 10px; }
+.rt-h h4 { margin: 0; font-size: clamp(22.6px, 1.9vw, 29.6px); }
+.sg-img { height: min(75vh, 780px); min-height: 440px; }
+
+@media (max-width: 900px) {
+  .road { grid-template-columns: minmax(0, 1fr); }
+  .rt-h h4 { font-size: 20px; }
+  .tall-ph { height: min(70svh, 720px); }
+  .sg-img { height: min(75svh, 780px); }
+}

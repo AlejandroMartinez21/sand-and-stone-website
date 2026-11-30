@@ -1,0 +1,9 @@
+/* VIP Stay */
+
+.strip.inc > div { gap: 14px; }
+.strip.inc .v { font-size: 22.6px; }
+.strip.inc .d { font-size: 14px; line-height: 1.6; }
+
+@media (max-width: 900px) {
+  .strip.inc .v { font-size: 14px; letter-spacing: .01em !important; }
+}

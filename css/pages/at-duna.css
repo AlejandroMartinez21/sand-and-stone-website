@@ -1,0 +1,42 @@
+/* At Duna — edge-to-edge editorial gallery */
+
+.gallery { padding: 64px 0; }
+.gl-row { display: grid; gap: 0; }
+.gl-row .img { height: var(--h, auto); }
+.gl-solo { display: flex; flex-direction: column; align-items: center; gap: 32px; padding: 96px 24px; }
+.gl-bleed { position: relative; }
+.gl-bleed .img { height: min(92vh, 1000px); }
+.gl-off { display: flex; justify-content: space-between; align-items: flex-start; padding: 96px clamp(20px, 8vw, 140px); }
+.gl-p { max-width: 420px; margin: 0; }
+.cap-on { position: absolute; left: clamp(24px, 4vw, 56px); bottom: clamp(24px, 4vw, 56px); color: #fff; font-size: 17px; line-height: 1.7; text-shadow: 0 1px 12px rgba(0,0,0,.35); }
+
+/* Experiences — 50/50, small subject image across the seam */
+.xp { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); height: 80vh; min-height: 560px; max-height: 960px; }
+.xp-wide { height: 100%; }
+.xp-txt { display: flex; flex-direction: column; justify-content: center; gap: 20px; padding: 64px clamp(24px, 6vw, 96px) 64px clamp(140px, 15vw, 240px); }
+.xp-txt h3 { margin: 0; font-size: clamp(27.8px, 2.8vw, 45.2px); }
+.xp-txt .body { max-width: 420px; }
+.xp.rev .xp-wide { order: 2; }
+.xp.rev .xp-txt { padding: 64px clamp(140px, 15vw, 240px) 64px clamp(24px, 6vw, 96px); text-align: right; align-items: flex-end; }
+.xp-small { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: clamp(180px, 17vw, 280px); aspect-ratio: 3 / 4; z-index: 2; }
+
+/* Care-free living */
+.care { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink); width: 100%; max-width: 1200px; }
+.care > div { padding: 28px 24px 28px 0; font-size: 17px; color: var(--ink); }
+
+@media (max-width: 900px) {
+  .gl-row { grid-template-columns: minmax(0, 1fr) !important; }
+  .gl-row .img { height: 60vh; height: 60svh; }
+  .gl-row.gl-4 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .gl-row.gl-4 .img { height: auto; }
+  .gl-solo { padding: 56px 20px; }
+  .gl-solo .img { width: 70vw !important; }
+  .gl-off { flex-direction: column; gap: 24px; padding: 48px 24px; }
+  .gl-off .img { width: 100% !important; margin-top: 0 !important; }
+  .xp { grid-template-columns: minmax(0, 1fr); height: auto; max-height: none; min-height: 0; }
+  .xp-wide { height: 60vh; height: 60svh; }
+  .xp.rev .xp-wide { order: 0; }
+  .xp-txt, .xp.rev .xp-txt { padding: 40px 20px; text-align: left; align-items: flex-start; }
+  .xp-small { position: relative; left: auto; top: auto; transform: none; margin: -80px 24px 0 auto; }
+  .care { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

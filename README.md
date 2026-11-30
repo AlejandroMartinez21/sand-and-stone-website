@@ -1,16 +1,53 @@
 # Sand & Stone Real Estate — Website
 
-Static, responsive website for Sand & Stone Real Estate (Belize), built from the Claude Design mockup.
+Static, responsive website for Sand & Stone Real Estate (Belize), built from the design mockup. No build step and no dependencies: plain HTML, CSS and JavaScript, served by GitHub Pages.
 
-- `index.html`: Homepage (desktop and mobile in one responsive page; phone layout below 900px)
-- `css/tokens.css`: brand tokens and base components
-- `css/site.css`: shared header, mobile menu, footer and forms
-- `css/home.css`: homepage sections
-- `js/main.js`: header-on-scroll, sticky Inquire, mobile menu, sliders, forms
-- `images/`: site imagery
+Each page has one breakpoint at 900px: the desktop layout above it and the phone layout below.
+
+## Pages
+
+| Page | File |
+|---|---|
+| Home | `index.html` |
+| About Sand & Stone | `about.html` |
+| About Belize | `about-belize.html` |
+| Getting Here | `getting-to-belize.html` |
+| Duna (teal theme) | `duna.html` |
+| At Duna | `at-duna.html` |
+| Jade Estates | `jade-estates.html` |
+| Property listing | `listing.html` |
+| VIP Stay | `vip-stay.html` |
+| FAQ | `faq.html` |
+| Career Opportunities | `careers.html` |
+| Contact | `contact.html` |
+
+## Structure
+
+- `css/tokens.css`: brand colours, type and base components (from the design spec).
+- `css/site.css`: header, mobile menu, footer, forms and components shared by several pages.
+- `css/property.css`: availability map, gallery carousel, Live/Invest panels and amenities rows (Duna and Jade).
+- `css/home.css`, `css/pages/*.css`: styles for one page each.
+- `js/main.js`: every interaction (header on scroll, sticky Inquire, mobile menu, sliders, carousels, team carousel, map hotspots, FAQ accordion, lightbox, forms).
+- `images/`: site imagery, named by what each image shows.
+
+## Shared header, menu and footer
+
+The header, mobile menu and footer are the same on every page. Edit them once in `_partials/`, then copy them into all pages:
+
+```
+node tools/sync-partials.mjs
+```
+
+Each page marks where they go with `<!-- partial:header -->` … `<!-- /partial:header -->` comments. The Inquire button's target comes from the page's `<body data-inquire="…">`.
+
+## Updating content
+
+- **Duna villa availability / Jade lot availability:** edit the JSON block under the map in `duna.html` or `jade-estates.html`. Each unit is `[name, x, y, status]` with status `sold`, `available` or `contract`, plus optional `{ "price", "kind", "specs", "href" }`. The data is sample data from the mockup.
+- **Jade site plan:** when the image is ready, set it as the `.jade-map` background and add `"image": { "w": …, "h": … }` to the JSON to place lots by pixel position.
+- **Team portraits (About):** add `style="background-image:url('images/…')"` to each team card's `.img`.
+- **Listing photos:** the lightbox photo list is the JSON block at the bottom of `listing.html`.
+- Placeholders such as `[Price]`, `[Full Name]`, `[Partner Logo]` and grey image blocks still need real content.
 
 ## Forms
-Forms show their thank-you label but don't send anywhere yet. Paste a form-service or CRM endpoint into `FORM_ENDPOINT` in `js/main.js` to start receiving submissions.
 
-## Hosting
-Served by GitHub Pages from the `main` branch root. No build step.
+All forms (home inquiry, contact, FAQ question, careers, VIP stay, listing inquiry and the footer newsletter) show their thank-you label but don't send anywhere yet. To start receiving submissions, paste a form-service or CRM endpoint into `FORM_ENDPOINT` at the top of `js/main.js` (or set `data-endpoint="…"` on a single form). Submissions are sent as `FormData` with a `form` field naming which form it was.

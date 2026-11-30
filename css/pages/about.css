@@ -1,0 +1,33 @@
+/* About Sand & Stone */
+
+.style-col { display: flex; flex-direction: column; gap: 20px; }
+.style-col .img { aspect-ratio: 4 / 3; }
+
+/* Properties we manage: pinned image, steps scroll past */
+.pf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pf-step { min-height: min(85vh, 760px); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 28px; padding: 64px var(--gutter-wide); }
+.pf-step .body { max-width: 440px; }
+.pf-logo { max-width: 100%; background-size: contain; background-position: center; background-repeat: no-repeat; }
+.pf-name { font-size: clamp(32px, 3.2vw, 48px); letter-spacing: .06em; line-height: 1; color: var(--ink); margin: 0; }
+
+/* Team carousel */
+.team { padding: 64px clamp(8px, 1vw, 16px); display: flex; flex-direction: column; gap: 48px; }
+.tm-viewport { overflow: hidden; }
+.tm-track { display: flex; gap: 8px; transition: transform .6s cubic-bezier(.2,.7,.2,1); touch-action: pan-y; }
+.tm-card { position: relative; flex: 0 0 calc((100% - 32px) / 5); margin: 0; aspect-ratio: 4 / 5; overflow: hidden; outline: none; background: var(--placeholder); }
+.tm-card .img { position: absolute; inset: 0; transition: transform .8s; background-position: center 20%; }
+.tm-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(15,13,11,.7), rgba(15,13,11,0) 55%); opacity: 0; transition: opacity .35s; }
+.tm-info { position: absolute; left: 20px; right: 20px; bottom: 20px; z-index: 1; display: flex; flex-direction: column; gap: 8px; opacity: 0; transform: translateY(8px); transition: opacity .35s, transform .35s; }
+.tm-info .serif { font-size: 20px; color: #fff; }
+.tm-info .ovh { font-size: 10px; color: var(--sand); }
+.tm-card:hover::after, .tm-card:focus-visible::after, .tm-card:hover .tm-info, .tm-card:focus-visible .tm-info { opacity: 1; transform: none; }
+.tm-card:hover .img { transform: scale(1.03); }
+.tm-card:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+@media (hover: none) { .tm-card::after, .tm-info { opacity: 1; transform: none; } }
+
+@media (max-width: 900px) {
+  .pf { grid-template-columns: minmax(0, 1fr); }
+  .pf .sticky-img { position: relative; height: 60vh; height: 60svh; }
+  .pf-step { min-height: 0; padding: 96px 20px; }
+  .tm-card { flex-basis: calc((100% - 8px) / 2); }
+}

@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/home.css">
 </head>
-<body>
+<body data-inquire="#contact">
 
 <!-- Icon sprite -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -31,6 +31,7 @@
 <div class="page">
 
 <!-- ============ HEADER ============ -->
+<!-- partial:header -->
 <header class="site-nav">
   <nav aria-label="Main">
     <button type="button" class="m-burger" aria-label="Open menu" aria-controls="m-menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -50,8 +51,10 @@
 </header>
 
 <a class="sticky-inquire" href="#contact">Inquire</a>
+<!-- /partial:header -->
 
 <!-- Mobile menu -->
+<!-- partial:mobile-menu -->
 <nav class="m-menu" id="m-menu" aria-label="Mobile menu" hidden>
   <div class="m-top"><a href="index.html"><img class="m-logo" src="images/logo-sand-and-stone.png" alt="Sand &amp; Stone Real Estate — home"></a><button type="button" class="m-close" aria-label="Close menu">×</button></div>
   <a class="m-l" href="index.html">Home</a>
@@ -71,11 +74,12 @@
   <a class="m-l" href="careers.html">Career Opportunities</a>
   <a class="btn" href="contact.html" style="margin-top:32px;align-self:stretch">Inquire</a>
 </nav>
+<!-- /partial:mobile-menu -->
 
 <main>
 
 <!-- ============ HERO ============ -->
-<section id="top" class="hero full-h bg" style="background-image:url('images/hero-rainforest-villas.jpg')">
+<section id="top" class="hero hero--home full-h bg" style="background-image:url('images/hero-rainforest-villas.jpg')">
   <div class="hero-in">
     <h1 class="serif ed caps">A Home <b>Away From Home</b></h1>
   </div>
@@ -83,7 +87,7 @@
 
 <!-- ============ INTRO ============ -->
 <section class="sec intro">
-  <div class="intro-in">
+  <div class="intro-in home">
     <p class="ovh">Sand &amp; Stone Real Estate</p>
     <p class="lead">Sand &amp; Stone Real Estate invites discerning buyers to discover Belize's most extraordinary properties. As the development arm of The Belize Collection, we specialize in beachfront estates along the Caribbean coast and rainforest communities nestled in the Sibun River Valley. Our portfolio includes Duna's luxury beachfront villas, Jade Estates' exclusive gated community, and Sleeping Giant's riverside residences. Each property is crafted with local materials, international construction standards, and professional management to protect your investment. <em>Live Naturally.</em></p>
     <a class="btn" href="#contact">Ownership Inquiry</a>
@@ -98,7 +102,7 @@
   </div>
 
   <article class="g-port">
-    <div class="pimg ph bg" role="img" aria-label="Duna villa bedroom with rattan pendants" style="background-image:url('images/portfolio-duna.webp')"></div>
+    <div class="pimg ph bg" role="img" aria-label="Duna villa bedroom with rattan pendants" style="background-image:url('images/duna-villa-bedroom.webp')"></div>
     <div class="p-txt">
       <p class="ovh">Beachfront Villas · Hopkins Village</p>
       <div class="p-logo" role="img" aria-label="Duna by The Belize Collection logo" style="width:435px;height:161px;background-image:url('images/logo-duna.webp')"></div>
@@ -108,7 +112,7 @@
   </article>
 
   <article class="g-port rev">
-    <div class="pimg ph bg" role="img" aria-label="Aerial view of forested hills at Jade Estates" style="background-image:url('images/portfolio-jade-estates.jpg')"></div>
+    <div class="pimg ph bg" role="img" aria-label="Aerial view of forested hills at Jade Estates" style="background-image:url('images/jade-estates-aerial.jpg')"></div>
     <div class="p-txt">
       <p class="ovh">Exclusive Gated Community</p>
       <div class="p-logo" role="img" aria-label="Jade Estates logo" style="width:405px;height:185px;background-image:url('images/logo-jade-estates.png')"></div>
@@ -118,7 +122,7 @@
   </article>
 
   <article class="g-port">
-    <div class="pimg ph bg" role="img" aria-label="Mountains above the Sibun River Valley" style="background-image:url('images/portfolio-sleeping-giant.jpg')"></div>
+    <div class="pimg ph bg" role="img" aria-label="Mountains above the Sibun River Valley" style="background-image:url('images/sibun-river-valley.jpg')"></div>
     <div class="p-txt">
       <p class="ovh">Private Jungle Living · Sibun River Valley</p>
       <div class="p-logo" role="img" aria-label="Sleeping Giant Rainforest Estates logo" style="width:417px;height:184px;background-image:url('images/logo-sleeping-giant.jpg')"></div>
@@ -128,7 +132,7 @@
   </article>
 
   <article class="g-port rev">
-    <div class="pimg ph bg" role="img" aria-label="Rainforest hills at Cohune Hills" style="background-image:url('images/portfolio-cohune-hills.webp')"></div>
+    <div class="pimg ph bg" role="img" aria-label="Rainforest hills at Cohune Hills" style="background-image:url('images/cohune-hills.webp')"></div>
     <div class="p-txt">
       <p class="ovh">Lots by Acreage</p>
       <h3 class="serif p-name" style="margin:0">Cohune Hills</h3>
@@ -138,7 +142,7 @@
   </article>
 
   <article class="g-port">
-    <div class="pimg ph bg" role="img" aria-label="Valley view from Cliff Road House" style="background-image:url('images/portfolio-cliff-road-house.jpg')"></div>
+    <div class="pimg ph bg" role="img" aria-label="Valley view from Cliff Road House" style="background-image:url('images/cliff-road-house.jpg')"></div>
     <div class="p-txt">
       <p class="ovh">Private Jungle Living · Sibun River Valley</p>
       <h3 class="serif p-name" style="margin:0">Cliff Road House</h3>
@@ -150,7 +154,7 @@
 
 <!-- ============ OWN / INVEST / BUILD / LIVE ============ -->
 <section id="pathways" class="g2 split">
-  <div class="sticky-img ph bg" role="img" aria-label="Sunlit living room with a wooden coffee table" style="background-image:url('images/pathways-living-room.jpg')"></div>
+  <div class="sticky-img ph bg" role="img" aria-label="Sunlit living room with a wooden coffee table" style="background-image:url('images/living-room-sunlit.jpg')"></div>
   <div>
     <div class="step">
       <p class="ovh">Own</p>
@@ -202,7 +206,7 @@
     </div>
     <div class="dots"></div>
   </div>
-  <div class="dev-img ph bg" role="img" aria-label="Watercolour rendering of a community plaza with a gazebo" style="background-image:url('images/developments-plaza-watercolour.webp')"></div>
+  <div class="dev-img ph bg" role="img" aria-label="Watercolour rendering of a community plaza with a gazebo" style="background-image:url('images/plaza-watercolour.webp')"></div>
 </section>
 
 <!-- ============ RESALE ============ -->
@@ -269,17 +273,17 @@
 <!-- ============ ABOUT (bento) ============ -->
 <section id="about" class="sec">
   <div class="bento1">
-    <div class="b-img ph bg" role="img" aria-label="Family on a beach swing" style="background-image:url('images/about-family-beach-swing.jpg')"></div>
+    <div class="b-img ph bg" role="img" aria-label="Family on a beach swing" style="background-image:url('images/family-beach-swing.jpg')"></div>
     <div class="bento-txt">
       <h2 class="serif ed caps">What is Sand &amp; <b>Stone</b><br>Real Estate</h2>
       <p>We are the development and brokerage arm of The Belize Collection — a family of resorts and residences united by one belief: that the finest properties are built in partnership with nature, not against it.</p>
     </div>
-    <div class="b-img ph bg" role="img" aria-label="Family breakfast on a beachfront veranda" style="background-image:url('images/about-family-breakfast-veranda.jpg')"></div>
+    <div class="b-img ph bg" role="img" aria-label="Family breakfast on a beachfront veranda" style="background-image:url('images/family-breakfast-veranda.jpg')"></div>
   </div>
   <div class="bento2">
-    <div class="b-img ph bg" role="img" aria-label="Open-plan living room opening onto a pool and garden" style="background-image:url('images/about-living-room-pool.jpg')"></div>
-    <div class="b-img ph bg" role="img" aria-label="Palm-lined beach with thatched pier" style="background-image:url('images/about-palm-beach-pier.jpg')"></div>
-    <div class="b-img ph bg" role="img" aria-label="Aerial view of the coastline and resort at dusk" style="background-image:url('images/about-aerial-coast-dusk.jpg')"></div>
+    <div class="b-img ph bg" role="img" aria-label="Open-plan living room opening onto a pool and garden" style="background-image:url('images/living-room-pool.jpg')"></div>
+    <div class="b-img ph bg" role="img" aria-label="Palm-lined beach with thatched pier" style="background-image:url('images/palm-beach-pier.jpg')"></div>
+    <div class="b-img ph bg" role="img" aria-label="Aerial view of the coastline and resort at dusk" style="background-image:url('images/aerial-coast-dusk.jpg')"></div>
   </div>
 </section>
 
@@ -297,7 +301,7 @@
 </section>
 
 <!-- ============ COLLECTION HERO ============ -->
-<section class="collection full-h bg" style="background-image:url('images/collection-hero.jpg')">
+<section class="collection full-h bg" style="background-image:url('images/lounge-interior.jpg')">
   <div class="collection-in">
     <p class="ovh">A Collection of High-End Properties &amp; Developments</p>
     <h2 class="serif ed">Ownership opportunities across our resorts &amp; developments at The Belize Collection give you access to world-class dining, amenities and investment security.</h2>
@@ -307,7 +311,7 @@
 
 <!-- ============ VIP MEMBERSHIP ============ -->
 <section class="g-vip">
-  <div class="vip-img ph bg" role="img" aria-label="Couple dining at a resort restaurant" style="background-image:url('images/vip-couple-dining.jpg')"></div>
+  <div class="vip-img ph bg" role="img" aria-label="Couple dining at a resort restaurant" style="background-image:url('images/couple-dining.jpg')"></div>
   <div class="vip-txt">
     <p class="ovh">The Belize Collection Exclusive Owner Membership</p>
     <h2 class="serif ed">Ownership with Sand &amp; Stone unlocks VIP benefits across The Belize Collection, including preferred room rates and dining discounts at our resorts. Enjoy more of Belize, every time you return.</h2>
@@ -323,33 +327,33 @@
       <h2 class="serif ed caps h-lg">The <b>Journal</b></h2>
     </div>
     <a class="jr-post" href="#journal">
-      <div class="jr-img ph bg" role="img" aria-label="Infinity pool terrace overlooking the coast" style="background-image:url('images/journal-infinity-pool.jpg')"></div>
+      <div class="jr-img ph bg" role="img" aria-label="Infinity pool terrace overlooking the coast" style="background-image:url('images/infinity-pool-terrace.jpg')"></div>
       <p class="ovh">D/M/Y · Author/Media Coverage Type</p>
       <h3 class="serif">Real Estate Investing In Belize - A Guide To Ownership</h3>
     </a>
     <a class="jr-post" href="#journal">
-      <div class="jr-img ph bg" role="img" aria-label="Modern beachfront villa with pool and palms" style="background-image:url('images/journal-duna-villa.jpg')"></div>
+      <div class="jr-img ph bg" role="img" aria-label="Modern beachfront villa with pool and palms" style="background-image:url('images/villa-pool-modern.jpg')"></div>
       <p class="ovh">D/M/Y · Author/Media Coverage Type</p>
       <h3 class="serif">First Look: DUNA Beach Villas &amp; Restaurant In Pictures</h3>
     </a>
     <a class="jr-post" href="#journal">
-      <div class="jr-img ph bg" role="img" aria-label="Xunantunich Maya temple framed by trees" style="background-image:url('images/journal-xunantunich.jpg');background-position:center 65%"></div>
+      <div class="jr-img ph bg" role="img" aria-label="Xunantunich Maya temple framed by trees" style="background-image:url('images/xunantunich-temple.jpg');background-position:center 65%"></div>
       <p class="ovh">D/M/Y · Author/Media Coverage Type</p>
       <h3 class="serif">Keeping Busy In Belize - A Look Into Belize's Natural &amp; Historical Attractions</h3>
     </a>
     <a class="jr-post" href="#journal">
-      <div class="jr-img ph bg" role="img" aria-label="Aerial rendering of a gated community with tennis courts" style="background-image:url('images/journal-hanging-rock.png')"></div>
+      <div class="jr-img ph bg" role="img" aria-label="Aerial rendering of a gated community with tennis courts" style="background-image:url('images/hanging-rock-aerial.png')"></div>
       <p class="ovh">D/M/Y · Author/Media Coverage Type</p>
       <h3 class="serif">Hanging Rock: A New In Land Gated Community Development In The Making</h3>
     </a>
     <a class="btn" href="#journal">View Journal</a>
   </div>
-  <div class="sticky-img ph bg" role="img" aria-label="Designers reviewing stone, wood and fabric samples" style="background-image:url('images/journal-design-samples.jpg')"></div>
+  <div class="sticky-img ph bg" role="img" aria-label="Designers reviewing stone, wood and fabric samples" style="background-image:url('images/design-samples.jpg')"></div>
 </section>
 
 <!-- ============ CONTACT ============ -->
-<section id="contact" class="sec">
-  <div class="contact-in">
+<section id="contact" class="sec form-sec">
+  <div class="form-in home">
     <div class="jr-head">
       <p class="ovh">Inquire</p>
       <h2 class="serif ed caps h-lg">Contact <b>Us</b></h2>
@@ -373,6 +377,7 @@
 </main>
 
 <!-- ============ FOOTER ============ -->
+<!-- partial:footer -->
 <footer class="site-footer">
   <div class="f-top">
     <img src="images/logo-sand-and-stone.png" alt="Sand &amp; Stone Real Estate">
@@ -418,6 +423,7 @@
     </div>
   </div>
 </footer>
+<!-- /partial:footer -->
 
 </div>
 <script src="js/main.js"></script>

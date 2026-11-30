@@ -1,0 +1,27 @@
+/* DUNA — teal theme */
+
+.duna-hero { --ov: .42; }
+.duna-hero .hero-in { gap: 28px; max-width: 1000px; padding: 0 var(--gutter); }
+.duna-hero h1 { display: flex; flex-direction: column; align-items: center; gap: 20px; font-weight: 700; color: #fff; }
+.duna-hero .t1 { font-size: clamp(56px, 8vw, 120px); line-height: .95; letter-spacing: .14em; }
+.duna-hero .t2 { font-size: clamp(18px, 1.8vw, 26px); font-weight: 300; letter-spacing: .08em; line-height: 1.4; }
+.duna-lede { font-size: 17px; line-height: 1.7; }
+
+/* Teal accents */
+.theme-duna .pop-kind { color: #3E8C8C; }
+.theme-duna .pop-cta { border-color: var(--duna); color: var(--duna); font-weight: 700; }
+.theme-duna .pop-card:hover .pop-cta { background: var(--duna); color: #fff; }
+.theme-duna .rcard { border-color: #DDE3E3; }
+.theme-duna .rcard .tag-l { background: var(--duna); color: #fff; font-weight: 700; }
+.theme-duna .rcard .tag-r { background: #fff; }
+.theme-duna .r-price { font-size: 30px; }
+.theme-duna .r-type { color: var(--duna-dark); }
+.theme-duna .r-specs, .theme-duna .r-foot { border-color: #E3E8E8; }
+.r-logo { height: 32px; width: auto; }
+.rcard > a.ph { display: block; }
+.am-cta { display: flex; width: 100%; margin-top: 32px; min-height: 64px; font-size: 13px; }
+.btn.btn-t { font-weight: 700; }
+
+@media (max-width: 900px) {
+  .duna-lede { display: none; }
+}

@@ -1,0 +1,19 @@
+/* FAQ */
+
+.faq-grid { display: grid; grid-template-columns: 1fr 2fr; gap: clamp(40px, 6vw, 112px); align-items: start; }
+.faq-intro { display: flex; flex-direction: column; gap: 20px; position: sticky; top: 40px; }
+.faq { border-top: 1px solid var(--line); }
+.faq:last-child { border-bottom: 1px solid var(--line); }
+.faq h3 { margin: 0; font: inherit; }
+.q { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 28px 0; background: transparent; border: 0; cursor: pointer; text-align: left; font-family: var(--font); font-size: clamp(20px, 1.8vw, 26px); font-weight: 300; letter-spacing: -0.01em; color: var(--ink); transition: color .2s; }
+.q:hover { color: var(--muted); }
+.q .mk { font-size: 28px; line-height: 1; flex: none; width: 20px; text-align: center; }
+.a { padding: 0 64px 32px 0; max-width: 760px; }
+.a a { color: var(--ink); }
+
+@media (max-width: 900px) {
+  .faq-grid { grid-template-columns: minmax(0, 1fr); }
+  .faq-intro { position: static; }
+  .q { padding: 22px 0; }
+  .a { padding-right: 0; }
+}

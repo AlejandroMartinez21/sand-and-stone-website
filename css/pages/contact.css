@@ -1,0 +1,15 @@
+/* Contact (dark header — no hero photo) */
+
+.contact-top { padding-top: 200px; }
+.contact-grid { display: grid; grid-template-columns: 3fr 2fr; gap: clamp(48px, 7vw, 128px); align-items: start; }
+.office-map { aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; color: #4F4A43; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
+.info { display: flex; flex-direction: column; gap: 6px; padding: 22px 0; border-top: 1px solid var(--line); }
+.info.last { border-bottom: 1px solid var(--line); }
+.info .ovh { font-size: 10px; }
+.info .v { font-size: 17px; color: var(--ink); text-decoration: none; }
+.info a.v:hover { color: var(--muted); }
+
+@media (max-width: 900px) {
+  .contact-top { padding-top: 140px; }
+  .contact-grid { grid-template-columns: minmax(0, 1fr); }
+}
