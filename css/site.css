@@ -95,6 +95,9 @@ div.card:hover .img { transform: none; }
 .g-res { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
 .rcard { background: #fff; border: 1px solid #DDD6CA; display: flex; flex-direction: column; }
 .rcard .ph { position: relative; aspect-ratio: 4 / 3; }
+.r-photo { overflow: hidden; }
+.r-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.r-photo .tag { z-index: 1; }
 .tag { position: absolute; top: 16px; font-size: 10px; letter-spacing: .2em; padding: 8px 12px; }
 .tag-l { left: 16px; background: var(--ink); color: var(--cream); }
 .tag-r { right: 16px; background: var(--cream); color: var(--ink); }
