@@ -13,11 +13,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,700;0,800;1,300&display=swap">
-<link rel="stylesheet" href="css/tokens.css?v=6f1cf96c">
-<link rel="stylesheet" href="css/site.css?v=c32f5851">
+<link rel="stylesheet" href="css/tokens.css?v=c79400e9">
+<link rel="stylesheet" href="css/site.css?v=672ef2e7">
 <link rel="stylesheet" href="css/pages/contact.css?v=c8d3e30c">
 </head>
-<body class="nav-dark" data-inquire="#form">
+<body class="nav--dark" data-inquire="#form">
 
 <div class="page">
 
@@ -25,16 +25,17 @@
 <header class="site-nav">
   <nav aria-label="Main">
     <button type="button" class="m-burger" aria-label="Open menu" aria-controls="m-menu" aria-expanded="false"><span></span><span></span><span></span></button>
-    <a class="nav-logo" href="index.html"><img src="images/logo-sand-and-stone.png" alt="Sand &amp; Stone Real Estate"></a>
+    <a class="nav-logo" href="index.html"><img src="images/logo-sand-and-stone.png" alt="Sand &amp; Stone Real Estate — home"></a>
     <div class="menu">
-      <a class="navlink" href="index.html">Home</a>
-      <div class="nav-i"><a class="navlink" href="index.html#portfolio">Properties</a>
-        <div class="nav-dd"><a href="duna.html">Duna</a><a href="at-duna.html">At Duna</a><a href="jade-estates.html">Jade Estates</a><a href="index.html#resale">Resale</a></div></div>
+      <div class="nav-i"><a class="navlink" href="index.html">Real Estate</a>
+        <div class="nav-dd"><span class="nav-sub">Beach</span><a href="duna.html">DUNA</a><span class="nav-sub">Jungle</span><a href="jade-estates.html">Jade Estates</a></div></div>
+      <div class="nav-i"><a class="navlink" href="at-duna.html">Lifestyle</a>
+        <div class="nav-dd"><a href="at-duna.html">At Duna</a></div></div>
       <div class="nav-i"><a class="navlink" href="about.html">About</a>
-        <div class="nav-dd"><a href="about.html">About Sand &amp; Stone</a><a href="getting-to-belize.html">Getting Here</a><a href="about-belize.html">About Belize</a><a href="faq.html">FAQ</a></div></div>
-      <a class="navlink" href="index.html#journal">Journal</a>
-      <div class="nav-i"><a class="navlink" href="contact.html" aria-current="page">Contact</a>
-        <div class="nav-dd"><a href="contact.html">Contact Us</a><a href="vip-stay.html">VIP Stay</a><a href="careers.html">Career Opportunities</a></div></div>
+        <div class="nav-dd"><a href="about.html">About Sand &amp; Stone</a><a href="about-belize.html">About Belize</a><a href="getting-to-belize.html">Getting Here</a><a href="faq.html">FAQ</a></div></div>
+      <a class="navlink" href="index.html">Journal</a>
+      <div class="nav-i"><a class="navlink" href="contact.html" aria-current="page">Contact Us</a>
+        <div class="nav-dd"><a href="contact.html">Contact Us</a><a href="vip-stay.html">VIP Stay</a></div></div>
     </div>
     <a class="nav-inquire" href="#form">Inquire</a>
   </nav>
@@ -46,31 +47,36 @@
 <!-- partial:mobile-menu -->
 <nav class="m-menu" id="m-menu" aria-label="Mobile menu" hidden>
   <div class="m-top"><a href="index.html"><img class="m-logo" src="images/logo-sand-and-stone.png" alt="Sand &amp; Stone Real Estate — home"></a><button type="button" class="m-close" aria-label="Close menu">×</button></div>
-  <a class="m-p m-first" href="index.html">Home</a>
   <div class="m-g">
-    <button type="button" class="m-p m-acc" aria-expanded="false" aria-controls="m-g-props"><span>Properties</span><span class="m-ic" aria-hidden="true">+</span></button>
-    <div class="m-kids" id="m-g-props" hidden>
-      <a class="m-l" href="duna.html">Duna</a>
-      <a class="m-l" href="at-duna.html">At Duna</a>
+    <button type="button" class="m-p m-acc" aria-expanded="false" aria-controls="m-g-estate"><span>Real Estate</span><span class="m-ic" aria-hidden="true">+</span></button>
+    <div class="m-kids" id="m-g-estate" hidden>
+      <span class="m-sub">Beach</span>
+      <a class="m-l" href="duna.html">DUNA</a>
+      <span class="m-sub">Jungle</span>
       <a class="m-l" href="jade-estates.html">Jade Estates</a>
+    </div>
+  </div>
+  <div class="m-g">
+    <button type="button" class="m-p m-acc" aria-expanded="false" aria-controls="m-g-life"><span>Lifestyle</span><span class="m-ic" aria-hidden="true">+</span></button>
+    <div class="m-kids" id="m-g-life" hidden>
+      <a class="m-l" href="at-duna.html">At Duna</a>
     </div>
   </div>
   <div class="m-g">
     <button type="button" class="m-p m-acc" aria-expanded="false" aria-controls="m-g-about"><span>About</span><span class="m-ic" aria-hidden="true">+</span></button>
     <div class="m-kids" id="m-g-about" hidden>
       <a class="m-l" href="about.html">About Sand &amp; Stone</a>
-      <a class="m-l" href="getting-to-belize.html">Getting Here</a>
       <a class="m-l" href="about-belize.html">About Belize</a>
+      <a class="m-l" href="getting-to-belize.html">Getting Here</a>
       <a class="m-l" href="faq.html">FAQ</a>
     </div>
   </div>
+  <a class="m-p m-plain" href="index.html">Journal</a>
   <div class="m-g">
-    <button type="button" class="m-p m-acc" aria-expanded="false" aria-controls="m-g-more"><span>More</span><span class="m-ic" aria-hidden="true">+</span></button>
-    <div class="m-kids" id="m-g-more" hidden>
-      <a class="m-l" href="index.html#journal">Journal</a>
+    <button type="button" class="m-p m-acc" aria-expanded="false" aria-controls="m-g-contact"><span>Contact Us</span><span class="m-ic" aria-hidden="true">+</span></button>
+    <div class="m-kids" id="m-g-contact" hidden>
       <a class="m-l" href="contact.html">Contact Us</a>
       <a class="m-l" href="vip-stay.html">VIP Stay</a>
-      <a class="m-l" href="careers.html">Career Opportunities</a>
     </div>
   </div>
   <a class="btn" href="contact.html" style="margin-top:32px;align-self:stretch">Inquire</a>

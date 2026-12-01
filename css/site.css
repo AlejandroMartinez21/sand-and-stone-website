@@ -163,6 +163,8 @@ div.card:hover .img { transform: none; }
 .nav-logo { justify-self: start; display: flex; align-items: center; min-height: 44px; }
 .nav-logo img { height: 64px; width: auto; filter: brightness(0) invert(1); }
 .menu { display: flex; gap: 36px; justify-self: center; align-items: center; }
+/* The mockup pages render menu links inline (tokens.css says inline-block), which puts each dropdown 65px from the top, as in states/02 and 16. */
+.menu .navlink { display: inline; }
 .navlink[aria-current="page"] { opacity: 1; }
 .nav-inquire {
   justify-self: end; display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px;
@@ -174,18 +176,17 @@ div.card:hover .img { transform: none; }
 .m-burger span { display: block; height: 1px; width: 24px; background: var(--sand); }
 .m-menu .m-logo { height: 44px; width: auto; }
 .m-menu[hidden], .m-kids[hidden] { display: none; }
-.m-menu > :nth-child(1) { --i: 0; } .m-menu > :nth-child(2) { --i: 1; } .m-menu > :nth-child(3) { --i: 2; } .m-menu > :nth-child(4) { --i: 3; } .m-menu > :nth-child(5) { --i: 4; } .m-menu > :nth-child(6) { --i: 5; }
-.m-kids > a:nth-child(2) { --i: 1; } .m-kids > a:nth-child(3) { --i: 2; } .m-kids > a:nth-child(4) { --i: 3; }
-.m-acc:focus-visible, .m-l:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+.m-top + .m-g { margin-top: 12px; } /* from the mockup phone pages: space under the logo row */
+.m-menu > :nth-child(1) { --i: 0; } .m-menu > :nth-child(2) { --i: 1; } .m-menu > :nth-child(3) { --i: 2; } .m-menu > :nth-child(4) { --i: 3; } .m-menu > :nth-child(5) { --i: 4; } .m-menu > :nth-child(6) { --i: 5; } .m-menu > :nth-child(7) { --i: 6; } .m-menu > :nth-child(8) { --i: 7; }
+.m-kids > :nth-child(2) { --i: 1; } .m-kids > :nth-child(3) { --i: 2; } .m-kids > :nth-child(4) { --i: 3; } .m-kids > :nth-child(5) { --i: 4; }
+.m-acc:focus-visible, .m-l:focus-visible, .m-p:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
 body.menu-open { overflow: hidden; }
 
-/* Dark header (pages with no hero photo) */
-.nav-dark .navlink { color: var(--ink); }
-.nav-dark .navlink:hover { color: var(--muted); opacity: 1; }
-.nav-dark .nav-logo img { filter: none; }
-.nav-dark .nav-inquire { color: var(--ink); border-color: var(--ink); }
-.nav-dark .nav-inquire:hover, .nav-dark .nav-inquire:focus-visible { background: var(--ink); color: var(--sand); }
-.nav-dark .m-burger span { background: var(--ink); }
+/* Dark header (pages with no hero photo): .nav--dark on <body>; link colours come from tokens.css */
+.nav--dark .nav-logo img { filter: none; }
+.nav--dark .nav-inquire { color: var(--ink); border-color: var(--ink); }
+.nav--dark .nav-inquire:hover, .nav--dark .nav-inquire:focus-visible { background: var(--ink); color: var(--sand); }
+.nav--dark .m-burger span { background: var(--ink); }
 
 /* DUNA theme */
 .theme-duna .navlink { color: #fff; }
