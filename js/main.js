@@ -258,6 +258,33 @@
     });
   });
 
+  /* ---------- Pinned chapters: [data-pin] (VIP Stay "Come as a guest") ----------
+     The active step is the last .vs-step whose top has passed 55% of the viewport height.
+     An IntersectionObserver with its bottom edge at 55% fires whenever a step's top crosses
+     that line; the callback then picks the last step above it. Images cross-fade via CSS. */
+  $$('[data-pin]').forEach(function (pin) {
+    var steps = $$('.vs-step', pin);
+    var imgs = $$('.vs-pin-img', pin);
+    var dots = $$('.vs-pin-dots span', pin);
+    var current = -1;
+    function update() {
+      var line = window.innerHeight * 0.55, k = 0;
+      steps.forEach(function (st, n) { if (st.getBoundingClientRect().top < line) k = n; });
+      if (k === current) return;
+      current = k;
+      imgs.forEach(function (im, n) { im.classList.toggle('is-active', n === k); });
+      dots.forEach(function (d, n) { d.classList.toggle('is-active', n === k); });
+    }
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(update, { rootMargin: '0px 0px -45% 0px', threshold: 0 });
+      steps.forEach(function (st) { io.observe(st); });
+    } else {
+      window.addEventListener('scroll', update, { passive: true });
+    }
+    window.addEventListener('resize', update);
+    update();
+  });
+
   /* ---------- Accordion: [data-accordion] > .faq > .q + .a (one open at a time) ---------- */
   $$('[data-accordion]').forEach(function (acc) {
     var items = $$('.faq', acc);

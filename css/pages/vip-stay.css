@@ -1,11 +1,29 @@
-/* VIP Stay */
+/* VIP Stay (Sync 8). Layout classes (.vs-split, .vs-pane, .vs-pin*, .vs-step*, .vs-inc, .vs-ams/.vs-am,
+   .vs-full, .vs-mos, .vs-req) come from tokens.css; this file adds the inline sizes from the mockup. */
 
-.strip.inc > div { gap: 14px; }
-.strip.inc .v { font-size: 26px; color: var(--ink); }
-.inc-cards .card-t .ed { font-size: 32px; }
-.strip.inc .d { font-size: 14px; line-height: 1.6; }
+.vs-lead { margin: 0; font-size: clamp(22px, 2.3vw, 32px); line-height: 1.45; font-weight: 300; color: var(--ink); letter-spacing: -0.01em; }
+.vs-lead b { font-weight: 700; }
+.vs-head { padding: 0 24px; margin-bottom: clamp(48px, 6vw, 88px); }
+
+/* Two lodges */
+.vs-pane .ovh { color: var(--sand); }
+.vs-pane-t h3 { margin: 0; font-size: clamp(30px, 2.8vw, 46px); color: #fff; }
+.vs-pane-t p:not(.ovh) { margin: 0; font-size: 16px; line-height: 1.7; color: #F2F2F2; max-width: 420px; }
+
+/* Pinned chapters */
+.vs-step h3 { margin: 0; font-size: clamp(48px, 5vw, 84px); }
+.vs-step .body { max-width: 420px; font-size: 17px; }
+
+/* Includes */
+.vs-inc-head { max-width: 720px; margin: 0 auto clamp(48px, 6vw, 88px); }
+.vs-am-txt h3 { margin: 0; font-size: clamp(30px, 2.4vw, 44px); }
+.vs-am-txt .body { max-width: 440px; }
+.vs-note { font-size: 13px; color: var(--field-line); text-align: center; margin-top: 48px; }
+
+/* No obligation */
+.vs-noob { --ov: .45; height: min(80vh, 900px); min-height: 520px; }
 
 @media (max-width: 900px) {
-  .strip.inc .v { font-size: 26px; }
-  .strip.inc > div:first-child .v { font-size: 16.1px; letter-spacing: .01em; }
+  .ch { margin-top: 72px; }
+  .vs-noob { height: min(80svh, 900px); }
 }
