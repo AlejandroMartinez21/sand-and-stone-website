@@ -81,22 +81,26 @@ a:hover { color: var(--muted); }
 .btn-o:hover, .btn-o:focus-visible { background: #fff; color: var(--duna); }
 
 /* Navigation */
-.navlink { color: var(--sand); text-decoration: none; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; padding: 14px 0; display: inline-block; }
+.navlink { color: var(--sand); text-decoration: none; font-size: 12px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; padding: 14px 0; display: inline-block; }
 .navlink:hover { color: #fff; opacity: .75; }
 .nav--dark .navlink { color: var(--ink); }            /* pages without a hero photo */
 .nav--dark .navlink:hover { color: var(--muted); opacity: 1; }
 .nav-i { position: relative; }
+/* Dropdown panel: dark brown with cream text (Sync 6) */
 .nav-dd {
   position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
-  min-width: 230px; background: #fff; padding: 10px 0; box-shadow: 0 14px 34px rgba(0,0,0,.14);
+  min-width: 230px; background: var(--ink); /* #1F1D1A */ padding: 8px 0; box-shadow: 0 14px 34px rgba(0,0,0,.14);
   display: flex; flex-direction: column; opacity: 0; visibility: hidden; transition: opacity var(--t-fast);
 }
 .nav-i:hover .nav-dd, .nav-i:focus-within .nav-dd { opacity: 1; visibility: visible; }
-.nav-dd a { color: var(--ink); text-decoration: none; padding: 12px 24px; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; white-space: nowrap; }
-.nav-dd a:hover { background: var(--hover-bg); color: var(--ink); }
-.nav-dd .nav-sub { display: block; padding: 14px 24px 2px; font-size: 9px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: #8C857A; } /* group label, e.g. BEACH / JUNGLE */
-.nav-dd .nav-sub:first-child { padding-top: 6px; }
-.nav-dd .nav-sub + a { padding-top: 8px; }
+.nav-dd a { color: var(--sand); /* #F6F2EA */ font-weight: 500; text-decoration: none; padding: 12px 24px; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; white-space: nowrap; }
+.nav-dd a:hover { background: #2E2A26; color: #fff; }
+/* Group label (BEACH / JUNGLE): cream text on the dark panel */
+.nav-dd .nav-sub { display: block; padding: 14px 24px 10px; font-size: 10px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: var(--sand); }
+.nav-dd .nav-sub:first-child { padding-top: 10px; }
+/* Link directly under a group label (DUNA, Jade Estates): white strip, warm-grey text */
+.nav-dd .nav-sub + a { background: #fff; color: #6E665C; padding: 14px 24px; }
+.nav-dd .nav-sub + a:hover { background: #fff; color: var(--ink); }
 
 /* Header hide-on-scroll + sticky Inquire (toggle .is-scrolled on <body> when scrollY > 80) */
 .site-nav { position: absolute; top: 0; left: 0; right: 0; z-index: 20; transition: opacity .4s, transform .4s; }
