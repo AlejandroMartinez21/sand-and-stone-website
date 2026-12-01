@@ -258,6 +258,26 @@
     });
   });
 
+  /* ---------- Background YouTube video: [data-yt-bg] ----------
+     Keeps the iframe hidden until the player reports it is playing, so visitors see the
+     tinted thumbnail (not a black box or spinner) while it loads or if autoplay is blocked. */
+  $$('[data-yt-bg]').forEach(function (box) {
+    var frame = $('iframe', box);
+    if (!frame) return;
+    var listen = function () { try { frame.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1 }), '*'); } catch (e) {} };
+    /* keep announcing until the player answers (it ignores messages sent before it is ready) */
+    var tries = 0, ready = false;
+    var ping = setInterval(function () { if (ready || ++tries > 60) return clearInterval(ping); listen(); }, 500);
+    listen();
+    window.addEventListener('message', function (e) {
+      if (e.source !== frame.contentWindow || typeof e.data !== 'string') return;
+      var d; try { d = JSON.parse(e.data); } catch (err) { return; }
+      ready = true;
+      var state = d && d.info && (typeof d.info.playerState === 'number' ? d.info.playerState : d.info);
+      if (d.event === 'onStateChange' ? d.info === 1 : state === 1) box.classList.add('is-playing');
+    });
+  });
+
   /* ---------- Pinned chapters: [data-pin] (VIP Stay "Come as a guest") ----------
      The active step is the last .vs-step whose top has passed 55% of the viewport height.
      An IntersectionObserver with its bottom edge at 55% fires whenever a step's top crosses

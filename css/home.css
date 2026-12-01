@@ -5,6 +5,14 @@
 /* Hero */
 .hero--home { --ov: .31; }
 .hero--home .hero-in { width: 100%; padding: 0 var(--gutter); }
+/* Background video: fills the hero like background-size: cover; the tint (.hero::before) sits above it */
+.hero--video { container-type: size; overflow: hidden; }
+.hero-video { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.hero-video iframe { position: absolute; top: 50%; left: 50%; width: max(100cqw, 177.78cqh); height: max(100cqh, 56.25cqw); transform: translate(-50%, -50%); border: 0; opacity: 0; transition: opacity 1.2s ease; }
+.hero-video.is-playing iframe { opacity: 1; } /* shown only once YouTube reports it is playing; until then the thumbnail shows */
+.hero--video::before { z-index: 1; }
+.hero--video .hero-in { z-index: 2; }
+@media (prefers-reduced-motion: reduce) { .hero-video { display: none; } }
 .hero--home h1 { font-size: clamp(41.8px, 5.7vw, 90.5px); line-height: 1 !important; max-width: 1000px; width: 100%; }
 
 /* Intro */
