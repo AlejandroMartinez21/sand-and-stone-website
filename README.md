@@ -42,6 +42,11 @@ Each page marks where they go with `<!-- partial:header -->` … `<!-- /partial:
 
 The **Contact Us form** (`_partials/contact-form.html`, `id="contact"`) sits above the footer on Home, About, About Belize, Getting Here, Duna, At Duna, Jade Estates, Listing and VIP Stay. FAQ, Careers and Contact keep their own forms. Each page sets the preselected property and button style in its marker, for example `<!-- partial:contact-form property="Duna" button="btn btn-t" -->`.
 
+## Differences from the mockup (by request)
+
+- **Real Estate menu:** Beach and Jungle are nested dropdowns (Real Estate → Beach → DUNA, Real Estate → Jungle → Jade Estates) rather than the plain labels shown in the mockup. Desktop opens them as flyouts on hover or keyboard focus (`.nav-fly`); the phone menu shows them as nested +/− rows (`.m-sacc`). Both live in `_partials/`.
+- **New Developments (Home):** the section fills exactly one screen height, also on phone.
+
 ## Before publishing changes
 
 Run these two commands from the site folder, then commit:
