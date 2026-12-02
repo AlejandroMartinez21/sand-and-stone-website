@@ -12,9 +12,11 @@
 <link rel="icon" type="image/png" href="images/logo-sand-and-stone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.youtube-nocookie.com">
+<link rel="preconnect" href="https://i.ytimg.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,700;0,800;1,300&display=swap">
 <link rel="stylesheet" href="css/tokens.css?v=bd3493a4">
-<link rel="stylesheet" href="css/site.css?v=d73f7ad0">
+<link rel="stylesheet" href="css/site.css?v=19bc795e">
 <link rel="stylesheet" href="css/property.css?v=039a655e">
 <link rel="stylesheet" href="css/pages/duna.css?v=042e369c">
 </head>
@@ -100,7 +102,11 @@
 
 <main>
 <!-- ============ 1. HERO ============ -->
-<section id="top" class="hero full-h bg duna-hero" style="background-image:url('images/duna-villa-bedroom.webp')">
+<section id="top" class="hero hero--video full-h bg duna-hero" style="background-image:url('https://i.ytimg.com/vi/n-oibvvZ118/hqdefault.jpg')">
+  <!-- Background video (muted, looping). To change it, replace the video ID in both places in the src. -->
+  <div class="hero-video" aria-hidden="true" data-yt-bg>
+    <iframe src="https://www.youtube-nocookie.com/embed/n-oibvvZ118?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=n-oibvvZ118&amp;controls=0&amp;playsinline=1&amp;rel=0&amp;modestbranding=1&amp;disablekb=1&amp;iv_load_policy=3&amp;fs=0&amp;enablejsapi=1" title="Background video" tabindex="-1" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" loading="eager"></iframe>
+  </div>
   <div class="hero-in">
     <h1><span class="t1">DUNA</span><span class="t2">Exclusive Beachfront Villas in Hopkins, Belize</span></h1>
     <p class="on-photo duna-lede">Private-pool villas on the Caribbean shore of Hopkins Village, crafted with local hardwoods and managed by The Belize Collection.</p>

@@ -49,6 +49,15 @@ img { max-width: 100%; display: block; }
 .hero-in { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; padding: 0 24px; }
 .hero h1 { margin: 0; font-size: clamp(48.7px, 6.5vw, 104.4px); color: var(--cream); }
 .hero .ovh { color: var(--sand); }
+/* Hero with a background YouTube video (Home, Duna): add .hero--video + a [data-yt-bg] .hero-video box */
+/* Background video: fills the hero like background-size: cover; the tint (.hero::before) sits above it */
+.hero--video { container-type: size; overflow: hidden; }
+.hero-video { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.hero-video iframe { position: absolute; top: 50%; left: 50%; width: max(100cqw, 177.78cqh); height: max(100cqh, 56.25cqw); transform: translate(-50%, -50%); border: 0; opacity: 0; transition: opacity 1.2s ease; }
+.hero-video.is-playing iframe { opacity: 1; } /* shown only once YouTube reports it is playing; until then the thumbnail shows */
+.hero--video::before { z-index: 1; }
+.hero--video .hero-in { z-index: 2; }
+@media (prefers-reduced-motion: reduce) { .hero-video { display: none; } }
 .hero--short { height: 70vh; height: 70svh; max-height: 900px; min-height: 480px; }
 .hero h2 { margin: 0; color: var(--cream); }
 .hero p.on-photo { margin: 0; font-size: 18px; line-height: 1.6; color: #F2F2F2; max-width: 620px; }
