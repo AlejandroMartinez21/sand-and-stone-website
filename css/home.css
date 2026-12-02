@@ -32,8 +32,7 @@
 .p-body { margin: 0; font-size: 16px; line-height: 1.75; color: var(--body); }
 
 /* Pathways (pinned image + scrolling steps) */
-.step { min-height: min(85vh, 760px); display: flex; flex-direction: column; justify-content: center; gap: 24px; padding: 64px var(--gutter-wide); border-bottom: 1px solid var(--line); }
-.step:last-child { border-bottom: 0; }
+.step { min-height: min(85vh, 760px); display: flex; flex-direction: column; justify-content: center; gap: 24px; padding: 64px var(--gutter-wide); }
 .step h3 { margin: 0; font-size: clamp(64px, 6.1vw, 112px); line-height: .95; }
 .step .sub { color: var(--body); line-height: normal; }
 .step .body { max-width: 440px; }
@@ -52,15 +51,23 @@
 
 /* Resale */
 #resale { display: flex; flex-direction: column; gap: 56px; }
+/* Sync 10: borderless cards, text flush with the photo edges, wider gap */
+#resale .g-res { gap: clamp(42px, 6.75vw, 108px); }
+#resale .rcard { border: 0; }
+#resale .r-body { padding: 28px 0; }
+#resale .r-foot { padding: 16px 0; }
 
 /* About bento */
-#about { display: flex; flex-direction: column; justify-content: center; gap: 16px; min-height: min(100vh, 1400px); }
+#about { margin-top: 64px; display: flex; flex-direction: column; justify-content: center; gap: 16px; min-height: min(100vh, 1400px); }
 .bento1 { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 16px; }
 .bento2 { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 16px; }
 .b-img { height: min(calc((100vh - 144px) / 2), 628px); min-height: 320px; }
 .bento-txt { min-height: min(calc((100vh - 144px) / 2), 628px); padding: clamp(32px, 4vw, 64px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 24px; color: var(--body); }
 .bento-txt h2 { margin: 0; font-size: clamp(27.8px, 2.8vw, 41.8px); line-height: 1.08 !important; }
 .bento-txt p { margin: 0; font-size: 16px; line-height: 1.75; max-width: 560px; }
+
+/* Partner logo strip (Sync 10: no top border, tighter top padding) */
+.logos { border-top: 0; padding: 34px 0 64px; }
 
 /* Journal */
 .jr-content { display: flex; flex-direction: column; padding: 0 var(--gutter-wide); gap: 72px; }
@@ -84,7 +91,8 @@
   .g-port, .g-port.rev { grid-template-columns: minmax(0, 1fr); }
   .g-port.rev .pimg { order: 0; }
   .p-logo { width: 100% !important; max-width: 300px; height: auto !important; aspect-ratio: 2.5 / 1; background-size: contain; background-position: left center; border: 0; }
-  .step { min-height: 0; padding: 56px 20px; }
+  .step { min-height: 0; padding: 64.5px 20px; }
+  #journal .jr-head .ovh { padding-top: 35px; } /* "Media Coverage" */
   #developments { height: auto; min-height: 100vh; min-height: 100svh; grid-template-rows: minmax(200px, 1fr) auto; }
   #developments .dev-img { order: -1; height: auto; min-height: 0; }
   .dev-panel { gap: 32px; padding: 40px 24px 24px; }
