@@ -101,8 +101,9 @@ div.card:hover .img { transform: none; }
 .ctrl { display: flex; align-items: center; justify-content: center; gap: 16px; }
 
 /* ---------- Listing cards ---------- */
-.g-res { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-.rcard { background: #fff; border: 1px solid #DDD6CA; display: flex; flex-direction: column; }
+.g-res { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(42px, 6.75vw, 108px); }
+/* Listing cards (Home resale, Duna units): borderless, text flush with the photo edges (Sync 10) */
+.rcard { background: #fff; display: flex; flex-direction: column; }
 .rcard .ph { position: relative; aspect-ratio: 4 / 3; }
 .r-photo { overflow: hidden; }
 .r-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
@@ -110,14 +111,14 @@ div.card:hover .img { transform: none; }
 .tag { position: absolute; top: 16px; font-size: 10px; letter-spacing: .2em; padding: 8px 12px; }
 .tag-l { left: 16px; background: var(--ink); color: var(--cream); }
 .tag-r { right: 16px; background: var(--cream); color: var(--ink); }
-.r-body { padding: 28px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+.r-body { padding: 28px 0; display: flex; flex-direction: column; gap: 14px; flex: 1; }
 .r-price { font-size: 34px; line-height: 1; color: var(--ink); }
 .r-price small { font-family: var(--font); font-weight: 300; font-size: 12px; letter-spacing: .1em; color: var(--muted); }
 .r-name { font-size: 16px; font-weight: 500; color: var(--ink); }
 .r-type { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
 .r-specs { display: flex; flex-wrap: wrap; gap: 18px; font-size: 14px; color: var(--body); border-top: 1px solid var(--line-soft); padding-top: 16px; margin-top: 4px; }
 .r-specs span { display: inline-flex; align-items: center; gap: 6px; }
-.r-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 28px; border-top: 1px solid var(--line-soft); }
+.r-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; border-top: 1px solid var(--line-soft); }
 .r-agent { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--body); }
 .r-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--placeholder); }
 .r-mark { font-weight: 800; font-size: 14px; letter-spacing: .14em; color: var(--ink); }

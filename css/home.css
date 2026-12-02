@@ -43,11 +43,6 @@
 
 /* Resale */
 #resale { display: flex; flex-direction: column; gap: 56px; }
-/* Sync 10: borderless cards, text flush with the photo edges, wider gap */
-#resale .g-res { gap: clamp(42px, 6.75vw, 108px); }
-#resale .rcard { border: 0; }
-#resale .r-body { padding: 28px 0; }
-#resale .r-foot { padding: 16px 0; }
 
 /* About bento */
 #about { margin-top: 64px; display: flex; flex-direction: column; justify-content: center; gap: 16px; min-height: min(100vh, 1400px); }

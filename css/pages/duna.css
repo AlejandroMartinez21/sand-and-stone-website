@@ -11,13 +11,7 @@
 .theme-duna .pop-kind { color: #3E8C8C; }
 .theme-duna .pop-cta { border-color: var(--duna); color: var(--duna); font-weight: 700; }
 .theme-duna .pop-card:hover .pop-cta { background: var(--duna); color: #fff; }
-.theme-duna .rcard { border-color: #DDE3E3; }
-.theme-duna .rcard .tag-l { background: var(--duna); color: #fff; font-weight: 700; }
-.theme-duna .rcard .tag-r { background: #fff; }
-.theme-duna .r-price { font-size: 30px; }
-.theme-duna .r-type { color: var(--duna-dark); }
-.theme-duna .r-specs, .theme-duna .r-foot { border-color: #E3E8E8; }
-.r-logo { height: 32px; width: auto; }
+/* Available-unit cards use the shared listing-card design in site.css (same as Home) */
 .rcard > a.ph { display: block; }
 .am-cta { display: flex; width: 100%; margin-top: 32px; min-height: 64px; font-size: 13px; }
 .btn.btn-t { font-weight: 700; }
