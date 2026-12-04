@@ -46,6 +46,7 @@ The **Contact Us form** (`_partials/contact-form.html`, `id="contact"`) sits abo
 ## Differences from the mockup (by request)
 
 - **Real Estate menu:** Beach and Jungle are nested dropdowns (Real Estate → Beach → DUNA, Real Estate → Jungle → Jade Estates) rather than the plain labels shown in the mockup. Desktop opens them as flyouts on hover or keyboard focus (`.nav-fly`); the phone menu shows them as nested +/− rows (`.m-sacc`). Both live in `_partials/`.
+- **Gallery menu item:** Gallery is its own top-level item (after Lifestyle) in the desktop menu and the phone menu, rather than sitting under the Lifestyle dropdown as in the mockup. The desktop menu gap shrinks from 36px to 20px on narrower screens so all six items fit above 900px.
 - **New Developments (Home):** the section fills exactly one screen height, also on phone.
 
 ## Before publishing changes

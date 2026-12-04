@@ -175,7 +175,7 @@ div.card:hover .img { transform: none; }
 .site-nav nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 24px var(--gutter); gap: 24px; }
 .nav-logo { justify-self: start; display: flex; align-items: center; min-height: 44px; }
 .nav-logo img { height: 64px; width: auto; filter: brightness(0) invert(1); }
-.menu { display: flex; gap: 36px; justify-self: center; align-items: center; }
+.menu { display: flex; gap: clamp(20px, 2.5vw, 36px); justify-self: center; align-items: center; }
 /* The mockup pages render menu links inline (tokens.css says inline-block), which puts each dropdown 65px from the top, as in states/02 and 16. */
 .menu .navlink { display: inline; }
 .navlink[aria-current="page"] { opacity: 1; }
