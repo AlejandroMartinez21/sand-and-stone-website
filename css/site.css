@@ -282,3 +282,14 @@ body.menu-open { overflow: hidden; }
 
 /* Shared contact form (above the footer) */
 .cf-in { gap: 56px; }
+
+/* ---------- Journal post card (Journal grid, article Continue Reading) ---------- */
+.jr-card { display: flex; flex-direction: column; gap: 14px; text-decoration: none; color: var(--ink); }
+.jr-card[hidden] { display: none; }
+.jr-card .jr-img { width: 100%; aspect-ratio: 4 / 3; background-size: cover; background-position: center; background-color: var(--placeholder); margin-bottom: 10px; transition: opacity .3s; }
+.jr-card:hover .jr-img { opacity: .88; }
+.jr-card .ovh { font-size: 10px; }
+.jr-t { margin: 0; font-family: var(--font); font-weight: 300; font-size: clamp(20px, 1.7vw, 26px); line-height: 1.3; letter-spacing: -0.01em; color: var(--ink); transition: color .25s; }
+.jr-card:hover .jr-t { color: var(--muted); }
+.jr-card:hover { color: var(--ink); }
+.jr-card:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }

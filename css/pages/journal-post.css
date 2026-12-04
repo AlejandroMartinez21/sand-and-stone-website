@@ -1,0 +1,39 @@
+/* Journal article — single post template (mockup Sync 15, DESIGN-SPEC §4 / §8).
+   The page opens on white, so <body> carries .nav--dark (dark menu links, un-inverted logo, dark burger). */
+
+/* Head: date, title, byline */
+.ar-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: clamp(36px, 3.4vw, 52px); padding: 200px var(--gutter) clamp(72px, 6vw, 96px); }
+.ar-title { margin: 0; max-width: 1000px; font-family: var(--font); font-weight: 300; font-size: clamp(40px, 4.6vw, 72px); line-height: 1.08; letter-spacing: -0.025em; color: var(--ink); }
+
+/* Hero image + caption */
+.ar-hero { padding: 0 var(--gutter); display: flex; flex-direction: column; align-items: center; }
+.ar-hero figure { margin: 0; }
+.ar-wide { width: min(1234px, 100%); }
+.ar-hero-img { width: 100%; aspect-ratio: 1234 / 759; background-size: cover; background-position: center; background-color: var(--placeholder); }
+.ar-cap { margin-top: 18px; line-height: 1.8; }
+
+/* Body column (35% wide) */
+.ar-col { width: 35%; margin: 0 auto; padding: 64px 0 0; display: flex; flex-direction: column; gap: 28px; }
+.ar-col p { margin: 0; font-size: 17px; line-height: 1.85; color: var(--body); }
+.ar-col p.lead { font-size: 20px; line-height: 1.7; color: var(--ink); }
+
+/* In-body images: single, side-by-side pair, stacked pair */
+.ar-img { width: 100%; background-size: cover; background-position: center; background-color: var(--placeholder); margin: 36px 0; }
+.ar-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 36px 0; }
+.ar-pair .ar-img { margin: 0; aspect-ratio: 3 / 4; }
+.ar-stack { display: flex; flex-direction: column; gap: 6px; margin: 36px 0 0; }
+.ar-stack .ar-img { margin: 0; }
+
+/* Continue Reading: 2 Journal cards (card styles in site.css) */
+.ar-next { padding: clamp(120px, 10vw, 160px) var(--gutter) clamp(96px, 8vw, 128px); display: flex; flex-direction: column; align-items: center; gap: 56px; }
+.ar-next-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 2.5vw, 40px); }
+
+@media (max-width: 900px) {
+  .ar-head { padding-top: 140px; gap: 32px; }
+  .ar-hero-img { aspect-ratio: 3 / 2; }
+  .ar-col { width: auto; margin: 0 20px; padding-top: 48px; gap: 24px; }
+  .ar-col p { font-size: 16px; }
+  .ar-col p.lead { font-size: 18px; }
+  .ar-img, .ar-pair { margin: 24px 0; }
+  .ar-next-g { grid-template-columns: minmax(0, 1fr); row-gap: 48px; }
+}

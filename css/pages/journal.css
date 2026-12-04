@@ -8,17 +8,9 @@
 .jr-lead { margin: 0; max-width: 760px; text-align: center; font-size: clamp(20px, 2vw, 28px); line-height: 1.5; font-weight: 300; color: var(--ink); }
 
 /* Article grid: 3 columns, 90% wide, centred */
-.jr-sec { padding: 64px 0; }
+.jr-sec { padding: clamp(96px, 9vw, 136px) 0 64px; }
 .jr-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(24px, 2.5vw, 40px); row-gap: clamp(56px, 5vw, 88px); width: 90%; margin: 0 auto; }
-.jr-card { display: flex; flex-direction: column; gap: 14px; text-decoration: none; color: var(--ink); }
-.jr-card[hidden] { display: none; }
-.jr-card .jr-img { width: 100%; aspect-ratio: 4 / 3; background-size: cover; background-position: center; background-color: var(--placeholder); margin-bottom: 10px; transition: opacity .3s; }
-.jr-card:hover .jr-img { opacity: .88; }
-.jr-card .ovh { font-size: 10px; }
-.jr-t { margin: 0; font-family: var(--font); font-weight: 300; font-size: clamp(20px, 1.7vw, 26px); line-height: 1.3; letter-spacing: -0.01em; color: var(--ink); transition: color .25s; }
-.jr-card:hover .jr-t { color: var(--muted); }
-.jr-card:hover { color: var(--ink); }
-.jr-card:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
+/* Card styles (.jr-card, .jr-img, .jr-t) are shared with the article page: see css/site.css */
 
 /* Load More */
 .jr-more { display: flex; justify-content: center; margin-top: clamp(64px, 6vw, 96px); }
