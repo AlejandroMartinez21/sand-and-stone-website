@@ -351,6 +351,69 @@
     });
   }
 
+  /* ---------- Gallery page: filter tabs + full-screen viewer ([data-gallery] grid, #gx-lb) ----------
+     Filtering removes the hidden photos from the grid (instead of hiding them) so the CSS
+     nth-child layout pattern restarts on whatever is showing. The viewer only steps through
+     the photos in the current filter, and loops. */
+  var gx = $('[data-gallery]');
+  if (gx) {
+    var gxAll = $$('.gx-i', gx);
+    var gxShown = gxAll.slice();
+    var gxTabs = $$('.gx-tab');
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function gxFilter(cat) {
+      gxTabs.forEach(function (t) { t.setAttribute('aria-selected', String(t.getAttribute('data-filter') === cat)); });
+      gxShown = gxAll.filter(function (f) { return cat === 'all' || f.getAttribute('data-cat') === cat; });
+      var swap = function () {
+        while (gx.firstChild) gx.removeChild(gx.firstChild);
+        gxShown.forEach(function (f) { gx.appendChild(f); });
+        gx.classList.remove('is-fading');
+      };
+      if (reduceMotion) return swap();
+      gx.classList.add('is-fading');
+      setTimeout(swap, 250);
+    }
+    gxTabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { gxFilter(t.getAttribute('data-filter')); });
+      t.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        var next = gxTabs[mod(i + d, gxTabs.length)];
+        next.focus(); next.click();
+      });
+    });
+
+    var gxLb = $('#gx-lb');
+    var gxImg = $('.gx-lb-img', gxLb), gxCount = $('.gx-lb-c', gxLb), gxIdx = 0, gxFrom = null;
+    function gxShow(i) {
+      gxIdx = mod(i, gxShown.length);
+      var im = $('img', gxShown[gxIdx]);
+      gxImg.style.backgroundImage = 'url("' + im.getAttribute('src') + '")';
+      gxImg.setAttribute('aria-label', im.getAttribute('alt'));
+      gxCount.textContent = (gxIdx + 1) + ' / ' + gxShown.length;
+    }
+    function gxOpen(fig) { gxFrom = $('.gx-b', fig); gxShow(gxShown.indexOf(fig)); gxLb.hidden = false; body.classList.add('menu-open'); $('.gx-lb-x', gxLb).focus(); }
+    function gxClose() { gxLb.hidden = true; body.classList.remove('menu-open'); if (gxFrom && gxFrom.isConnected) gxFrom.focus(); }
+    gxAll.forEach(function (f) { $('.gx-b', f).addEventListener('click', function () { gxOpen(f); }); });
+    $('.gx-lb-x', gxLb).addEventListener('click', gxClose);
+    $('.gx-lb-a.p', gxLb).addEventListener('click', function () { gxShow(gxIdx - 1); });
+    $('.gx-lb-a.n', gxLb).addEventListener('click', function () { gxShow(gxIdx + 1); });
+    gxLb.addEventListener('click', function (e) { if (e.target === gxLb) gxClose(); });
+    onSwipe(gxImg, function (d) { gxShow(gxIdx + d); });
+    document.addEventListener('keydown', function (e) {
+      if (gxLb.hidden) return;
+      if (e.key === 'Escape') gxClose();
+      else if (e.key === 'ArrowLeft') gxShow(gxIdx - 1);
+      else if (e.key === 'ArrowRight') gxShow(gxIdx + 1);
+      else if (e.key === 'Tab') { // keep focus inside the viewer
+        var f = $$('button', gxLb), first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        else if (!gxLb.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+      }
+    });
+  }
+
   /* ---------- Forms: [data-form] with data-success="Thank-you label" ---------- */
   $$('form[data-form]').forEach(function (form) {
     var btn = $('[type="submit"]', form);

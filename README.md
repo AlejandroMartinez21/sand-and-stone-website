@@ -14,6 +14,7 @@ Each page has one breakpoint at 900px: the desktop layout above it and the phone
 | Getting Here | `getting-to-belize.html` |
 | Duna (teal theme) | `duna.html` |
 | At Duna | `at-duna.html` |
+| Gallery | `gallery.html` |
 | Jade Estates | `jade-estates.html` |
 | Property listing | `listing.html` |
 | VIP Stay | `vip-stay.html` |
@@ -63,6 +64,7 @@ The stamp is a fingerprint of each file, so visitors never see a page with an ol
 - **Duna villa availability / Jade lot availability:** edit the JSON block under the map in `duna.html` or `jade-estates.html`. Each unit is `[name, x, y, status]` with status `sold`, `available` or `contract`, plus optional `{ "price", "kind", "specs", "href" }`. The data is sample data from the mockup.
 - **Jade site plan:** when the image is ready, set it as the `.jade-map` background and add `"image": { "w": …, "h": … }` to the JSON to place lots by pixel position.
 - **Team portraits (About):** add `style="background-image:url('images/…')"` to each team card's `.img`.
+- **Gallery photos:** each photo is a `<figure class="gx-i" data-cat="…">` in `gallery.html`; `data-cat` is `design` (Architecture & Design), `beach` (The Coast) or `life` (Lifestyle). Add, remove or reorder figures there; the staggered layout pattern and the filters adjust on their own. The caption "The coast at Hopkins" on the first photo (an aerial of rainforest lodges) still needs confirming.
 - **Listing photos:** the lightbox photo list is the JSON block at the bottom of `listing.html`.
 - Placeholders such as `[Price]`, `[Full Name]`, `[Partner Logo]` and grey image blocks still need real content.
 

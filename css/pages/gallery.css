@@ -1,0 +1,71 @@
+/* Gallery — filters, staggered photo grid, full-screen viewer (mockup Sync 12, DESIGN-SPEC §4 / §8) */
+
+/* Hero: 72vh, 480–900px */
+.gx-hero { height: 72vh; height: 72svh; max-height: 900px; min-height: 480px; }
+
+/* Intro line + filter tabs */
+.gx-intro { padding: 64px var(--gutter) 0; display: flex; flex-direction: column; align-items: center; gap: 40px; text-align: center; }
+.gx-lead { margin: 0; max-width: 760px; font-size: clamp(20px, 2vw, 28px); line-height: 1.5; font-weight: 300; color: var(--ink); }
+.gx-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 32px; }
+.gx-tab { background: transparent; border: 0; border-bottom: 1px solid transparent; padding: 10px 0; cursor: pointer; font-family: var(--font); font-size: 11px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: #8C857A; }
+.gx-tab:hover { color: var(--ink); }
+.gx-tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+
+/* Photo grid: 12 columns, photos placed by a 13-step repeating pattern (column · aspect ratio · top offset).
+   The script re-orders the visible photos on filter, so nth-child always counts only what is showing. */
+.gx-sec { padding: 64px var(--gutter); }
+.gx { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(12px, 1.6vw, 24px); row-gap: clamp(40px, 5vw, 88px); align-items: start; }
+.gx.is-fading { opacity: 0; }
+.gx { transition: opacity .25s; }
+.gx-i { margin: 0; display: flex; flex-direction: column; gap: 14px; }
+.gx-b { display: block; width: 100%; border: 0; padding: 0; cursor: zoom-in; background: var(--placeholder, #D8D2C7); transition: opacity .3s; overflow: hidden; }
+.gx-b img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gx-b:hover { opacity: .9; }
+.gx-b:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.gx-i figcaption { line-height: 1.8; }
+
+.gx-i:nth-child(13n+1)  { grid-column: 1 / span 7; }                                       .gx-i:nth-child(13n+1)  .gx-b { aspect-ratio: 4 / 3; }
+.gx-i:nth-child(13n+2)  { grid-column: 9 / span 4;  margin-top: clamp(80px, 10vw, 180px); }  .gx-i:nth-child(13n+2)  .gx-b { aspect-ratio: 3 / 4; }
+.gx-i:nth-child(13n+3)  { grid-column: 3 / span 4; }                                       .gx-i:nth-child(13n+3)  .gx-b { aspect-ratio: 1 / 1; }
+.gx-i:nth-child(13n+4)  { grid-column: 8 / span 5;  margin-top: clamp(40px, 6vw, 120px); }   .gx-i:nth-child(13n+4)  .gx-b { aspect-ratio: 16 / 10; }
+.gx-i:nth-child(13n+5)  { grid-column: 1 / -1; margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter)); } .gx-i:nth-child(13n+5) .gx-b { aspect-ratio: 21 / 9; }
+.gx-i:nth-child(13n+6)  { grid-column: 2 / span 3; }                                       .gx-i:nth-child(13n+6)  .gx-b { aspect-ratio: 3 / 4; }
+.gx-i:nth-child(13n+7)  { grid-column: 6 / span 3;  margin-top: clamp(60px, 8vw, 140px); }   .gx-i:nth-child(13n+7)  .gx-b { aspect-ratio: 3 / 4; }
+.gx-i:nth-child(13n+8)  { grid-column: 10 / span 3; margin-top: clamp(20px, 3vw, 48px); }    .gx-i:nth-child(13n+8)  .gx-b { aspect-ratio: 4 / 5; }
+.gx-i:nth-child(13n+9)  { grid-column: 1 / span 5; }                                       .gx-i:nth-child(13n+9)  .gx-b { aspect-ratio: 4 / 5; }
+.gx-i:nth-child(13n+10) { grid-column: 7 / span 6;  margin-top: clamp(100px, 12vw, 220px); } .gx-i:nth-child(13n+10) .gx-b { aspect-ratio: 3 / 2; }
+.gx-i:nth-child(13n+11) { grid-column: 4 / span 6; }                                       .gx-i:nth-child(13n+11) .gx-b { aspect-ratio: 16 / 10; }
+.gx-i:nth-child(13n+12) { grid-column: 1 / span 4; }                                       .gx-i:nth-child(13n+12) .gx-b { aspect-ratio: 1 / 1; }
+.gx-i:nth-child(13n+13) { grid-column: 6 / span 7;  margin-top: clamp(60px, 8vw, 140px); }   .gx-i:nth-child(13n+13) .gx-b { aspect-ratio: 4 / 3; }
+
+/* Full-screen viewer */
+.gx-lb { position: fixed; inset: 0; z-index: 80; background: rgba(15, 13, 11, .95); display: flex; align-items: center; justify-content: center; }
+.gx-lb[hidden] { display: none; }
+.gx-lb-img { width: min(88vw, 1500px); height: min(82vh, 960px); background-size: contain; background-position: center; background-repeat: no-repeat; touch-action: pan-y; }
+.gx-lb-x, .gx-lb-a { position: absolute; background: transparent; border: 1px solid var(--sand); color: var(--sand); width: 48px; height: 48px; cursor: pointer; font-family: var(--font); font-size: 20px; display: flex; align-items: center; justify-content: center; transition: background .25s, color .25s; }
+.gx-lb-x { top: 24px; right: 24px; }
+.gx-lb-a.p { left: 24px; top: 50%; }
+.gx-lb-a.n { right: 24px; top: 50%; }
+.gx-lb-x:hover, .gx-lb-a:hover, .gx-lb-x:focus-visible, .gx-lb-a:focus-visible { background: var(--sand); color: var(--ink); }
+.gx-lb-c { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); color: var(--sand); font-size: 12px; letter-spacing: .2em; }
+
+/* Phone: 6 columns, repeating every 5 photos —
+   full width 4:3 → two side by side 3:4 (2nd pushed down 48px) → centred 1:1 → full-bleed 16:10 */
+@media (max-width: 900px) {
+  .gx { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 28px; column-gap: 10px; }
+  .gx-i { grid-column: auto / span 3 !important; margin: 0 !important; }
+  .gx-i .gx-b { aspect-ratio: 3 / 4 !important; }
+  .gx-i:nth-child(5n+1) { grid-column: 1 / -1 !important; }
+  .gx-i:nth-child(5n+1) .gx-b { aspect-ratio: 4 / 3 !important; }
+  .gx-i:nth-child(5n+3) { margin-top: 48px !important; }
+  .gx-i:nth-child(5n+4) { grid-column: 2 / span 4 !important; }
+  .gx-i:nth-child(5n+4) .gx-b { aspect-ratio: 1 / 1 !important; }
+  .gx-i:nth-child(5n+5) { grid-column: 1 / -1 !important; margin: 0 calc(-1 * var(--gutter)) !important; }
+  .gx-i:nth-child(5n+5) .gx-b { aspect-ratio: 16 / 10 !important; }
+  .gx-i:nth-child(5n+5) figcaption { padding: 0 var(--gutter); }
+  .gx-lb-a.p { left: 12px; top: auto; bottom: 20px; }
+  .gx-lb-a.n { right: 12px; top: auto; bottom: 20px; }
+  .gx-lb-c { bottom: 34px; }
+}
+
+@media (prefers-reduced-motion: reduce) { .gx { transition: none; } }
