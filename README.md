@@ -15,6 +15,7 @@ Each page has one breakpoint at 900px: the desktop layout above it and the phone
 | Duna (teal theme) | `duna.html` |
 | At Duna | `at-duna.html` |
 | Gallery | `gallery.html` |
+| Journal | `journal.html` |
 | Jade Estates | `jade-estates.html` |
 | Property listing | `listing.html` |
 | VIP Stay | `vip-stay.html` |
@@ -66,6 +67,7 @@ The stamp is a fingerprint of each file, so visitors never see a page with an ol
 - **Jade site plan:** when the image is ready, set it as the `.jade-map` background and add `"image": { "w": …, "h": … }` to the JSON to place lots by pixel position.
 - **Team portraits (About):** add `style="background-image:url('images/…')"` to each team card's `.img`.
 - **Gallery photos:** each photo is a `<figure class="gx-i" data-cat="…">` in `gallery.html`; `data-cat` is `design` (Architecture & Design), `beach` (The Coast) or `life` (Lifestyle). Add, remove or reorder figures there; the staggered layout pattern and the filters adjust on their own. The caption "The coast at Hopkins" on the first photo (an aerial of rainforest lodges) still needs confirming.
+- **Journal posts:** each post is an `<a class="jr-card">` in `journal.html` (image, meta line, title). The page shows the first 15 and "Load More" reveals 9 more per click (`data-first` / `data-step` on the grid). The meta lines ("D/M/Y · Author/Media Coverage Type") and the `#` links are placeholders until there are real articles; in WordPress this becomes the posts archive.
 - **Listing photos:** the lightbox photo list is the JSON block at the bottom of `listing.html`.
 - Placeholders such as `[Price]`, `[Full Name]`, `[Partner Logo]` and grey image blocks still need real content.
 

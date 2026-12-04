@@ -414,6 +414,26 @@
     });
   }
 
+  /* ---------- Journal: show the first data-first posts; "Load More" reveals data-step more per click ----------
+     Without JS every post shows. Focus moves to the first newly shown post so keyboard users keep their place. */
+  $$('[data-journal]').forEach(function (grid) {
+    var cards = $$('.jr-card', grid);
+    var first = +grid.getAttribute('data-first') || 15, step = +grid.getAttribute('data-step') || 9;
+    var more = grid.parentNode.querySelector('.jr-more'), btn = more && $('button', more);
+    var shown = Math.min(first, cards.length);
+    function render() {
+      cards.forEach(function (c, i) { c.hidden = i >= shown; });
+      if (more) more.hidden = shown >= cards.length;
+    }
+    if (btn) btn.addEventListener('click', function () {
+      var from = shown;
+      shown = Math.min(shown + step, cards.length);
+      render();
+      if (cards[from]) cards[from].focus({ preventScroll: true });
+    });
+    render();
+  });
+
   /* ---------- Forms: [data-form] with data-success="Thank-you label" ---------- */
   $$('form[data-form]').forEach(function (form) {
     var btn = $('[type="submit"]', form);
