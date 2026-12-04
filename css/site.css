@@ -229,6 +229,26 @@ body.menu-open { overflow: hidden; }
 .theme-duna .sticky-inquire:hover { background: var(--duna-dark); border-color: var(--duna-dark); }
 .sticky-inquire:hover { color: var(--sand); }
 
+/* ---------- Header revealed on scroll up (js/main.js) ----------
+   Once past the hero (.is-scrolled), scrolling up brings the header back as a fixed white bar.
+   .nav-solid = fixed + white styling (kept through the fade-out); .nav-shown = visible.
+   It hides again on scroll down or after 1s without scrolling, and returns to the default
+   transparent header at the very top of the page. */
+.nav-solid .site-nav { position: fixed; background: #fff; box-shadow: 0 1px 0 rgba(31, 29, 26, .08); }
+.nav-solid.nav-shown .site-nav { opacity: 1; transform: none; pointer-events: auto; }
+/* White bar = dark-on-light: dark links, the normal (un-inverted) logo, dark burger */
+.nav-solid .site-nav .navlink { color: var(--ink); }
+.nav-solid .site-nav .navlink:hover { color: var(--muted); opacity: 1; }
+.nav-solid .nav-logo img { filter: none; }
+.nav-solid .m-burger span { background: var(--ink); }
+/* Inquire keeps its scrolled (filled) colours while the bar is showing; the separate sticky button steps aside */
+.nav-solid .nav-inquire { background: var(--ink); color: var(--sand); border-color: var(--ink); }
+.nav-solid .nav-inquire:hover, .nav-solid .nav-inquire:focus-visible { background: #3A3631; border-color: #3A3631; color: var(--sand); }
+.theme-duna.nav-solid .nav-inquire { background: var(--duna); border-color: var(--duna); color: #fff; }
+.theme-duna.nav-solid .nav-inquire:hover, .theme-duna.nav-solid .nav-inquire:focus-visible { background: var(--duna-dark); border-color: var(--duna-dark); }
+.nav-shown .sticky-inquire { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .site-nav { transition: none; } }
+
 /* ---------- Footer ---------- */
 .site-footer { background: #fff; color: var(--footer-link); border-top: 1px solid var(--ink); padding: 64px var(--gutter); font-size: 12px; line-height: 1.5; letter-spacing: .08em; text-transform: uppercase; }
 .f-top { display: flex; align-items: center; flex-wrap: wrap; gap: 24px clamp(24px, 3vw, 40px); }

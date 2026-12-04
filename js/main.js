@@ -47,8 +47,50 @@
     el.addEventListener('pointercancel', function () { x0 = null; });
   }
 
-  /* ---------- Header fades out + sticky Inquire appears after 80px ---------- */
-  var onScroll = function () { body.classList.toggle('is-scrolled', window.scrollY > 80); };
+  /* ---------- Header: fades out + sticky Inquire appears after 80px; comes back as a white bar on scroll up ----------
+     Shown on scroll up (once past 80px), hidden on scroll down or after 1s without scrolling
+     (kept open while the mouse or keyboard focus is in it, e.g. a dropdown), and back to the
+     default header at the top of the page. */
+  var nav = $('.site-nav');
+  var lastY = window.scrollY, idle = null, unsolid = null;
+  var navBusy = function () { return nav && (nav.matches(':hover') || nav.contains(document.activeElement)); };
+  var showNav = function () {
+    clearTimeout(unsolid);
+    if (!body.classList.contains('nav-solid')) {
+      body.classList.add('nav-solid');
+      void nav.offsetWidth; // start the fade-in from the hidden position
+    }
+    body.classList.add('nav-shown');
+  };
+  var hideNav = function () {
+    clearTimeout(idle);
+    if (!body.classList.contains('nav-shown')) return;
+    body.classList.remove('nav-shown');
+    clearTimeout(unsolid);
+    unsolid = setTimeout(function () { // after the fade-out
+      body.classList.remove('nav-solid');
+      body.classList.toggle('is-scrolled', window.scrollY > 80);
+    }, 400);
+  };
+  var armIdle = function () {
+    clearTimeout(idle);
+    idle = setTimeout(function () { if (navBusy()) armIdle(); else hideNav(); }, 1000);
+  };
+  var onScroll = function () {
+    var y = window.scrollY, dy = y - lastY;
+    lastY = y;
+    if (y <= 0) { // top of the page: default header
+      clearTimeout(idle); clearTimeout(unsolid);
+      body.classList.remove('nav-shown', 'nav-solid', 'is-scrolled');
+      return;
+    }
+    var shown = body.classList.contains('nav-shown');
+    body.classList.toggle('is-scrolled', y > 80 || shown);
+    if (!nav || body.classList.contains('menu-open')) return;
+    if (dy < -3 && (y > 80 || shown)) { showNav(); armIdle(); }
+    else if (dy > 0 && shown && !navBusy()) hideNav();
+    else if (shown) armIdle();
+  };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 

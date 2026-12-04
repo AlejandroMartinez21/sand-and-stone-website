@@ -49,6 +49,7 @@ The **Contact Us form** (`_partials/contact-form.html`, `id="contact"`) sits abo
 
 - **Real Estate menu:** Beach and Jungle are nested dropdowns (Real Estate → Beach → DUNA, Real Estate → Jungle → Jade Estates) rather than the plain labels shown in the mockup. Desktop opens them as flyouts on hover or keyboard focus (`.nav-fly`); the phone menu shows them as nested +/− rows (`.m-sacc`). Both live in `_partials/`.
 - **Gallery menu item:** Gallery is its own top-level item (after Lifestyle) in the desktop menu and the phone menu, rather than sitting under the Lifestyle dropdown as in the mockup. The desktop menu gap shrinks from 36px to 20px on narrower screens so all six items fit above 900px.
+- **Header on scroll:** after the first 80px the header fades out and the filled Inquire button stays in the corner (as in the mockup). Scrolling **up** brings the header back as a fixed white bar with dark links, the normal (dark) logo and the Inquire button in its filled scrolled colours. The bar hides again on scroll down or after 1 second without scrolling (it stays open while the mouse or keyboard focus is in it), and the page returns to the default transparent header at the very top. Logic in `js/main.js`, styles at the `.nav-solid` / `.nav-shown` block in `css/site.css`.
 - **New Developments (Home):** the section fills exactly one screen height, also on phone.
 
 ## Before publishing changes
